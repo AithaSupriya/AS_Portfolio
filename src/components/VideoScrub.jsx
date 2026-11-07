@@ -5,9 +5,15 @@ export default function VideoScrub() {
   const fwdRef = useRef(null);
   const revRef = useRef(null);
   const [mounted, setMounted] = useState(false);
+  const [isNarrow, setIsNarrow] = useState(false);
 
   useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const sync = () => setIsNarrow(mq.matches);
+    sync();
     setMounted(true);
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
   }, []);
 
   useEffect(() => {
@@ -292,12 +298,32 @@ export default function VideoScrub() {
     };
   }, [mounted]);
 
+  const shellStyle = {
+    width: "100%",
+    maxWidth: "100%",
+    height: "100dvh",
+    minHeight: "100svh",
+    left: 0,
+    right: 0,
+  };
+
   // Never render on server — eliminates SSR/client hydration mismatch
   if (!mounted) {
     return (
-      <div className="fixed inset-0 z-0 bg-[#0a0a0a]">
+      <div
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#0a0a0a]"
+        style={shellStyle}
+      >
         <div
-          className="absolute inset-0 w-full h-full opacity-60"
+          className="absolute inset-0 h-full w-full opacity-60 md:hidden"
+          style={{
+            backgroundImage: "url('/photo/hero-ai-m.webp')",
+            backgroundSize: "cover",
+            backgroundPosition: "68% 18%",
+          }}
+        />
+        <div
+          className="absolute inset-0 hidden h-full w-full opacity-60 md:block"
           style={{
             backgroundImage: "url('/photo/hero-ai.webp')",
             backgroundSize: "cover",
@@ -311,24 +337,29 @@ export default function VideoScrub() {
     );
   }
 
-  const cls =
-    "absolute inset-0 h-full w-full object-cover object-top";
+  // Mobile: zoom + shift framing so landscape MP4 subject stays in portrait viewport
+  const transform = isNarrow
+    ? "translateZ(0) scale(1.28)"
+    : "translateZ(0)";
+  const cls = "absolute inset-0 h-full w-full max-w-none object-cover";
   const sty = {
     willChange: "opacity, transform",
-    transform: "translateZ(0)",
-    WebkitTransform: "translateZ(0)",
+    transform,
+    WebkitTransform: transform,
+    transformOrigin: "center center",
+    objectPosition: isNarrow ? "68% 18%" : "center top",
   };
 
   // Same scroll-scrub video on phones, tablets, and desktop
   return (
     <div
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#0a0a0a]"
-      style={{ height: "100dvh", minHeight: "100svh" }}
+      style={shellStyle}
     >
       <video
         ref={fwdRef}
         src="/videos/hero-ai.mp4"
-        poster="/photo/hero-ai.webp"
+        poster={isNarrow ? "/photo/hero-ai-m.webp" : "/photo/hero-ai.webp"}
         className={cls}
         style={{ ...sty, opacity: 1 }}
         muted
