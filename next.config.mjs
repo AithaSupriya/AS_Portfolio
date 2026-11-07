@@ -6,10 +6,12 @@ const isProd = process.env.NODE_ENV === "production";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Keep prod output out of the `next dev` cache (Windows-safe; no shell env prefix needed).
+  // Windows local prod only — Vercel/Linux must use default `.next`.
   distDir:
     process.env.NEXT_DIST_DIR ||
-    (process.env.NODE_ENV === "production" ? ".next-build" : ".next"),
+    (process.platform === "win32" && process.env.NODE_ENV === "production"
+      ? ".next-build"
+      : ".next"),
   outputFileTracingRoot: projectRoot,
   poweredByHeader: false,
   reactStrictMode: true,
