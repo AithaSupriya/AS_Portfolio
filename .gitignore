@@ -1,0 +1,69 @@
+# ── Dependencies ────────────────────────────────────────────────────────────
+node_modules/
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# ── Next.js / build ─────────────────────────────────────────────────────────
+/.next/
+/.next-build/
+/out/
+/build/
+/dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# ── Environment & secrets (never commit real credentials) ───────────────────
+.env
+.env.*
+!.env.example
+!.env*.example
+*.pem
+*.key
+credentials.json
+service-account*.json
+
+# ── Logs & debug ────────────────────────────────────────────────────────────
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.log
+
+# ── Testing / coverage ──────────────────────────────────────────────────────
+/coverage/
+/.nyc_output/
+
+# ── OS / editor ─────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json.example
+*.swp
+*.swo
+
+# ── Vercel / deploy ─────────────────────────────────────────────────────────
+.vercel
+
+# ── Local / generated / tooling ─────────────────────────────────────────────
+.turbo/
+.cache/
+.tmp/
+.temp/
+.original-hero/
+.hero-import/
+.cursor/
+.engineering/
+*.local
+.eslintcache
+
+# ── Misc media dumps (keep public/ tracked) ─────────────────────────────────
+uploads/
+tmp/

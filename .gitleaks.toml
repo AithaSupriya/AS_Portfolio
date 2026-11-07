@@ -1,0 +1,14 @@
+title = "Portfolio secret scan"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Generated dependencies, build output, and media are not application secrets"
+paths = [
+  '''(?:^|/)node_modules(?:/|$)''',
+  '''(?:^|/)\.next(?:/|$)''',
+  '''(?:^|/)\.next-build(?:/|$)''',
+  '''(?:^|/)public/videos(?:/|$)''',
+  '''(?:^|/)package-lock\.json$''',
+]

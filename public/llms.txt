@@ -1,0 +1,33 @@
+# Bhargavi Karre — Software Developer
+
+> Software developer in Hyderabad. Featured projects are the live products Bhargavi lists on her portfolio.
+
+## Projects
+
+### Cinemates — https://cinemates.in/
+Private theater booking with Razorpay payments, webhooks, coupons, and PostgreSQL checks that block duplicate bookings. Includes the client admin portal.
+
+### Decor with Zest — https://decorwithzest.com/
+Complete decor and interiors site with table design and UI across admin and public pages.
+
+### scan4discount — https://scan4discount.com/
+Public website, admin portal, and Android mobile app—QA, blog/FAQ features, and India/US rollout work.
+
+### Ai4Adwala — https://www.ai4adwala.com/
+Razorpay onboarding that emails login credentials after payment on the marketing-team website.
+
+### Ai4bazaar — In-house (no public marketing URL on the project sheet)
+Admin portal and website with OpenAI-powered website automation, lead workflows, admin image optimization, and codebase restructuring.
+
+### Krushi Group of Schools — https://krushigroupofschools.com/
+Dynamic school site pages including home, results, blogs, and the academic calendar.
+
+### VShiftX — https://vshiftx.com/
+Attendance and workforce operations for multi-branch teams: QR punch-in/out, GPS geofence, live photo, leave, payroll, and branch reporting.
+
+### Letter.io — https://letter.io/
+Website, admin portal, user portal, Android and iOS mobile apps, and Razorpay payment integration.
+
+## Contact
+
+Hyderabad, India. Email bhargavi.karre21@gmail.com or karre.bhargavi21@gmail.com. LinkedIn https://www.linkedin.com/in/bhargavi-karre-3b6064234.

@@ -1,0 +1,187 @@
+{
+  "name": "Bhargavi Karre",
+  "shortName": "Bhargavi",
+  "heroName": "Bhargavi.",
+  "role": "Software Developer",
+  "location": "Hyderabad, India",
+  "emails": [
+    "bhargavi.karre21@gmail.com",
+    "karre.bhargavi21@gmail.com"
+  ],
+  "linkedin": "https://www.linkedin.com/in/bhargavi-karre-3b6064234",
+  "linkedinLabel": "linkedin.com/in/bhargavi-karre-3b6064234",
+  "resumeUrl": "/resume.pdf",
+  "resumeAltUrl": "/Bhargavi-Karre-Resume.pdf",
+  "resumeAltLabel": "Earlier resume",
+  "handle": "bhargavi",
+  "cardTitle": "Software Developer",
+  "avatar": "/photo/bhargavi-about.jpg",
+  "aboutPhoto": "/photo/bhargavi-about.jpg",
+  "backdrop": "/photo/backdrop.png",
+  "employer": "Visys Cloud Technologies",
+  "employerPeriod": "October 2024 – Present",
+  "education": "B.Tech Computer Science and Engineering",
+  "school": "Megha Institute of Engineering and Technology for Women",
+  "schoolPeriod": "2019 – 2023",
+  "sectionAbout": "About Me",
+  "heading": {
+    "line1": "Building",
+    "line2": "production",
+    "line3": "software."
+  },
+  "heroLabel": "Software Developer · Hyderabad",
+  "heroLines": [
+    "I am a *software developer* with *2 years* of experience building production web applications in *React.js*, *Node.js*, *Express.js*, and *PostgreSQL*.",
+    "I work through requirement analysis, development, testing, deployment, and production support for *workforce SaaS*, *healthcare*, and *booking* products.",
+    "Recent work includes *multi-tenant* portals, *QR* and *GPS* attendance, *Razorpay* payments, and *AWS S3* file storage at Visys Cloud Technologies."
+  ],
+  "bio": [
+    "I am a *software developer* in *Hyderabad* with *2 years* of experience on production web applications. I build *React.js* interfaces and *Node.js* / *Express.js* REST APIs on *PostgreSQL*, and I stay with the work through testing, deployment, and production support.",
+    "At *Visys Cloud Technologies* since *October 2024*, I have implemented *multi-tenant authentication* and *role-based access* for company and employee portals, with *schema-based* isolation between tenants.",
+    "That work includes workforce attendance with *QR punch-in/out*, *GPS geofencing*, and live-photo verification, plus leave, payroll, and branch reporting. I have also delivered theater booking with *Razorpay* payments, webhooks, and duplicate-booking checks, and in-house products such as *Ai4bazaar* with *OpenAI*-powered *website automation*, lead workflows, and admin tooling.",
+    "I use *JavaScript*, *TypeScript*, *SQL*, *HTML5*, *CSS3*, and *Tailwind CSS*, with *AWS S3* for file storage. I hold a *B.Tech* in Computer Science and Engineering from *Megha Institute of Engineering and Technology for Women* (*2019–2023*). Day-to-day tools are Visual Studio Code and Postman."
+  ],
+  "experience": [
+    {
+      "role": "Software Developer · Visys Cloud Technologies",
+      "period": "October 2024 – Present · Hyderabad · Full-time"
+    },
+    {
+      "role": "B.Tech Computer Science and Engineering",
+      "period": "Megha Institute of Engineering and Technology for Women · 2019 – 2023",
+      "kind": "education"
+    }
+  ],
+  "skills": [
+    "JavaScript",
+    "TypeScript",
+    "SQL",
+    "HTML5",
+    "CSS3",
+    "React.js",
+    "Tailwind CSS",
+    "Node.js",
+    "Express.js",
+    "PostgreSQL",
+    "REST APIs",
+    "Postman"
+  ],
+  "integrations": [
+    "OpenAI API",
+    "Website automation",
+    "AWS S3",
+    "Razorpay",
+    "Payment webhooks",
+    "Multi-tenant auth",
+    "Role-based access",
+    "QR & GPS attendance"
+  ],
+  "works": [
+    {
+      "id": "cinemates",
+      "title": "Cinemates",
+      "category": "Booking",
+      "client": "Visys Cloud Technologies",
+      "year": "2024–Present",
+      "link": "https://cinemates.in/",
+      "image_url": "/projects/cinemates.png",
+      "visible": true,
+      "services": "React.js, Node.js, PostgreSQL, REST APIs, Razorpay, AWS S3",
+      "summary": "Private theater booking with Razorpay payments, webhooks, coupons, and PostgreSQL checks that block duplicate bookings. Includes the client admin portal.",
+      "description": "Theaters needed booking, payments, coupons, and inventory in one flow without double-booking seats or slots. I built the customer booking flow and theater admin, integrated Razorpay payments and webhooks, added coupon workflows, and used PostgreSQL transaction checks to prevent duplicate bookings. AWS S3 stores files, and I supported production monitoring of the booking flow. The same work includes the complete Cinemates admin portal (https://adminportal.cinemates.in/) and documentation of that admin for the client."
+    },
+    {
+      "id": "decorwithzest",
+      "title": "Decor with Zest",
+      "category": "Client",
+      "client": "Client project",
+      "year": "2024–Present",
+      "link": "https://decorwithzest.com/",
+      "image_url": "/projects/zest-enterprises.png",
+      "visible": true,
+      "services": "Admin, Website",
+      "summary": "Complete decor and interiors site with table design and UI across admin and public pages.",
+      "description": "Worked on the complete project, including table design and UI. The project sheet does not list a URL. Public site: https://decorwithzest.com/."
+    },
+    {
+      "id": "scan4discount",
+      "title": "scan4discount",
+      "category": "In-house",
+      "client": "Visys Cloud Technologies",
+      "year": "2024–Present",
+      "link": "https://scan4discount.com/",
+      "image_url": "/projects/scan4discount.png",
+      "visible": true,
+      "services": "Admin, Website, Android, mobile app QA",
+      "summary": "Public website, admin portal, and Android app—testing, blog/FAQ features, and India/US rollout work.",
+      "description": "Delivered work across the scan4discount website (https://scan4discount.com/), admin portal, and Android mobile app. Added blog and FAQ components on the website and admin, fixed admin bugs, and ran structured QA (including bug reports with 50+ issues). Enhanced India and USA flows—feature work, customer inventory, and documentation for the mobile and web surfaces.",
+      "has_mobile": true
+    },
+    {
+      "id": "ai4adwala",
+      "title": "Ai4Adwala",
+      "category": "In-house",
+      "client": "Visys Cloud Technologies",
+      "year": "2024–Present",
+      "link": "https://www.ai4adwala.com/",
+      "image_url": "/projects/ai4adwala.png",
+      "visible": true,
+      "services": "Website, Razorpay",
+      "summary": "Razorpay onboarding that emails login credentials after payment.",
+      "description": "Implemented client onboarding and payment for the marketing-team website with Razorpay, automatic login credentials, and email delivery of those credentials after payment. Public site: https://www.ai4adwala.com/."
+    },
+    {
+      "id": "ai4bazaar",
+      "title": "Ai4bazaar",
+      "category": "In-house",
+      "client": "Visys Cloud Technologies",
+      "year": "2024–Present",
+      "link": null,
+      "image_url": "/projects/ai4bazaar.png",
+      "visible": true,
+      "services": "Admin, Website, OpenAI, website automation",
+      "summary": "In-house marketplace admin with OpenAI-powered website automation, lead workflows, and admin performance work.",
+      "description": "Worked on the Ai4bazaar admin portal and website: image optimization in admin, codebase restructuring for maintainability, and strategy planning with lead management. Built website automation flows integrated with the OpenAI API for content and operational tasks, and documented the complete admin for the team. Also contributed lead outreach and strategy notes recorded on the project sheet."
+    },
+    {
+      "id": "krushi-schools",
+      "title": "Krushi Group of Schools",
+      "category": "Client",
+      "client": "Client project",
+      "year": "2024–Present",
+      "link": "https://krushigroupofschools.com/",
+      "image_url": "/projects/krushi-schools.png",
+      "visible": true,
+      "services": "Admin, Website",
+      "summary": "Made site pages dynamic, including home, results, blogs, and the academic calendar.",
+      "description": "Made the website pages dynamic, including the home page, topper results, blogs, and academic calendars, and added missing functionality. Public site: https://krushigroupofschools.com/."
+    },
+    {
+      "id": "vshiftx",
+      "title": "VShiftX",
+      "category": "Workforce",
+      "client": "Visys Cloud Technologies",
+      "year": "2024–Present",
+      "link": "https://vshiftx.com/",
+      "image_url": "/projects/vshiftx.png",
+      "visible": true,
+      "services": "React.js, Node.js, Express.js, PostgreSQL, REST APIs, Tailwind CSS, QR codes, geolocation",
+      "summary": "Attendance and workforce operations for multi-branch teams: QR punch-in/out, GPS geofence, live photo, leave, payroll, and branch reporting.",
+      "description": "Multi-store and field teams needed attendance that could not be faked from another location, plus one admin view across branches. I built QR punch-in/out, GPS geofencing, and live-photo capture, with separate company and employee portals on shared attendance records. The same records feed leave, payroll, and PDF/Excel branch reporting."
+    },
+    {
+      "id": "letterx",
+      "title": "Letter.io",
+      "category": "In-house",
+      "client": "Visys Cloud Technologies",
+      "year": "2024–Present",
+      "link": "https://letter.io/",
+      "image_url": "/projects/letterx.png",
+      "visible": true,
+      "services": "Admin, Website, Android, iOS, Razorpay, mobile apps",
+      "summary": "Letter.io platform—website, admin and user portals, Android and iOS apps, and Razorpay payments.",
+      "description": "Worked on the website, admin portal, user portal, Android application, iOS application, and Razorpay payment integration. Product site: https://letter.io/. Includes website, admin portal, user portal, Android and iOS mobile apps, and Razorpay payments.",
+      "has_mobile": true
+    }
+  ]
+}
