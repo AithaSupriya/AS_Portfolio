@@ -340,8 +340,10 @@ class App {
     this.onResize();
     this.createGeometry();
     this.createMedias(items, bend, textColor, borderRadius, font);
-    this.update();
+    // Bind RAF callback before first update() — otherwise requestAnimationFrame gets undefined
+    this.boundUpdate = this.update.bind(this);
     this.addEventListeners();
+    this.update();
   }
   createRenderer() {
     this.renderer = new Renderer({ alpha: true, antialias: true, dpr: Math.min(window.devicePixelRatio || 1, 2) });
@@ -473,7 +475,7 @@ class App {
     this.raf = window.requestAnimationFrame(this.boundUpdate);
   }
   addEventListeners() {
-    this.boundUpdate      = this.update.bind(this);
+    this.boundUpdate      = this.boundUpdate || this.update.bind(this);
     this.boundOnResize    = this.onResize.bind(this);
     this.boundOnWheel     = this.onWheel.bind(this);
     this.boundOnTouchDown = this.onTouchDown.bind(this);

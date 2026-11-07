@@ -22,8 +22,26 @@ export default function ProjectPage() {
   useEffect(() => {
     if (!project) return;
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-    gsap.from(".proj-hero-text", { y: 24, opacity: 0, duration: 0.4, ease: "power3.out" });
-    gsap.from(".proj-body", { y: 16, opacity: 0, duration: 0.35, ease: "power3.out", delay: 0.05 });
+
+    // fromTo + cleanup so client navigations never leave opacity stuck near 0
+    // (that looked like unreadable “dark text on dark” / faint UI)
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".proj-hero-text",
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.4, ease: "power3.out", clearProps: "transform" }
+      );
+      gsap.fromTo(
+        ".proj-body",
+        { y: 16, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.35, ease: "power3.out", delay: 0.05, clearProps: "transform" }
+      );
+    });
+
+    return () => {
+      ctx.revert();
+      gsap.set([".proj-hero-text", ".proj-body"], { clearProps: "opacity,transform" });
+    };
   }, [project]);
 
   // Parse tech/services into array safely
@@ -51,7 +69,7 @@ export default function ProjectPage() {
 
   return (
     <PageShell>
-      <div className="min-h-screen bg-[#121212] text-white">
+      <div className="min-h-screen bg-[#121212] text-white antialiased">
 
         {notFound && (
           <div className="flex flex-col items-center justify-center min-h-screen gap-6">
@@ -88,7 +106,7 @@ export default function ProjectPage() {
 
               {/* Hero text */}
               <div className="absolute bottom-0 left-0 right-0 px-6 md:px-16 pb-10 md:pb-14">
-                <div className="proj-hero-text">
+                <div className="proj-hero-text opacity-100">
                   {project.category && (
                     <span className="inline-block text-[10px] text-[#ff6b1a] tracking-[0.5em] uppercase font-medium mb-3 border border-[#ff6b1a]/30 px-3 py-1 rounded-full">
                       {project.category}
@@ -101,7 +119,7 @@ export default function ProjectPage() {
                     {project.title}
                   </h1>
                   {(project.client || project.year) && (
-                    <div className="flex items-center gap-6 mt-4 text-white/50 text-sm">
+                    <div className="flex items-center gap-6 mt-4 text-white/70 text-sm">
                       {project.client && (
                         <span className="flex items-center gap-2">
                           <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="5" r="2.5" stroke="currentColor" strokeWidth="1.2"/><path d="M2.5 12c0-2.485 2.015-4.5 4.5-4.5s4.5 2.015 4.5 4.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>
@@ -121,7 +139,7 @@ export default function ProjectPage() {
             </div>
 
             {/* ── BODY ── */}
-            <div className="proj-body px-6 md:px-16 py-16 md:py-20 max-w-7xl mx-auto">
+            <div className="proj-body opacity-100 px-6 md:px-16 py-16 md:py-20 max-w-7xl mx-auto text-white">
               <div className="grid md:grid-cols-[1fr_280px] gap-12 md:gap-20">
 
                 {/* LEFT — description + gallery */}
@@ -129,7 +147,7 @@ export default function ProjectPage() {
                   {project.description && (
                     <>
                       <h2 className="font-black text-xl text-white mb-5 tracking-tight">The Challenge</h2>
-                      <p className="text-white/55 text-base md:text-lg font-light leading-relaxed mb-12">
+                      <p className="text-white/80 text-base md:text-lg font-light leading-relaxed mb-12">
                         {project.description}
                       </p>
                     </>
@@ -137,7 +155,7 @@ export default function ProjectPage() {
 
                   {project.review && (
                     <blockquote className="border-l-2 border-[#ff6b1a]/40 pl-6 mb-12">
-                      <p className="text-white/50 italic text-base leading-relaxed font-serif">"{project.review}"</p>
+                      <p className="text-white/75 italic text-base leading-relaxed font-serif">"{project.review}"</p>
                     </blockquote>
                   )}
                   {/* Responsive Previews */}
@@ -188,36 +206,36 @@ export default function ProjectPage() {
 
                 {/* RIGHT — project details sidebar */}
                 <div className="md:pt-1">
-                  <div className="bg-[#111] border border-white/5 rounded-2xl p-6 md:sticky md:top-28 flex flex-col gap-6">
+                  <div className="bg-[#1a1a1a] border border-white/10 rounded-2xl p-6 md:sticky md:top-28 flex flex-col gap-6">
                     <h3 className="font-bold text-white text-base tracking-tight">Project Details</h3>
 
                     {project.client && (
                       <div>
-                        <p className="text-[9px] text-white/30 tracking-[0.4em] uppercase mb-1.5">Client</p>
+                        <p className="text-[9px] text-white/50 tracking-[0.4em] uppercase mb-1.5">Client</p>
                         <p className="text-white text-sm font-medium">{project.client}</p>
                       </div>
                     )}
 
                     {project.year && (
                       <div>
-                        <p className="text-[9px] text-white/30 tracking-[0.4em] uppercase mb-1.5">Year</p>
+                        <p className="text-[9px] text-white/50 tracking-[0.4em] uppercase mb-1.5">Year</p>
                         <p className="text-white text-sm font-medium">{project.year}</p>
                       </div>
                     )}
 
                     {project.category && (
                       <div>
-                        <p className="text-[9px] text-white/30 tracking-[0.4em] uppercase mb-1.5">Category</p>
-                        <p className="text-white/70 text-sm">{project.category}</p>
+                        <p className="text-[9px] text-white/50 tracking-[0.4em] uppercase mb-1.5">Category</p>
+                        <p className="text-white/85 text-sm">{project.category}</p>
                       </div>
                     )}
 
                     {services.length > 0 && (
                       <div>
-                        <p className="text-[9px] text-white/30 tracking-[0.4em] uppercase mb-2">Services</p>
+                        <p className="text-[9px] text-white/50 tracking-[0.4em] uppercase mb-2">Services</p>
                         <ul className="flex flex-col gap-1.5">
                           {services.map((s) => (
-                            <li key={s} className="flex items-center gap-2 text-white/60 text-sm">
+                            <li key={s} className="flex items-center gap-2 text-white/80 text-sm">
                               <span className="w-1 h-1 rounded-full bg-[#ff6b1a] shrink-0" />
                               {s}
                             </li>
@@ -228,7 +246,7 @@ export default function ProjectPage() {
 
                     {project.link && (
                       <div>
-                        <p className="text-[9px] text-white/30 tracking-[0.4em] uppercase mb-1.5">Live URL</p>
+                        <p className="text-[9px] text-white/50 tracking-[0.4em] uppercase mb-1.5">Live URL</p>
                         <a href={safeUrl(project.link)} target="_blank" rel="noopener noreferrer" className="text-[#ff6b1a] text-sm break-all">
                           {project.link}
                         </a>
@@ -261,7 +279,7 @@ export default function ProjectPage() {
                 Building something<br />
                 <span className="ghost-orange italic font-serif">that has to ship?</span>
               </h2>
-              <p className="text-white/30 text-sm font-light mb-10 max-w-md mx-auto leading-relaxed">
+              <p className="text-white/60 text-sm font-light mb-10 max-w-md mx-auto leading-relaxed">
                 React.js, Node.js, PostgreSQL, payments, and production support.
               </p>
               <Link
