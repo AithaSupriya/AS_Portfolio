@@ -15,8 +15,7 @@ By participating in this project, you agree to maintain a respectful, welcoming,
 ### 1. Fork & Clone the Repository
 ```bash
 # Fork the repository on GitHub, then clone your fork:
-git clone https://github.com/5araang/nextjs-cinematic-portfolio.git
-cd nextjs-cinematic-portfolio
+# Open a local checkout of this repository
 ```
 
 ### 2. Install Dependencies
@@ -54,11 +53,11 @@ git push origin feature/your-feature-name
 
 - **Styling**: Use Vanilla CSS variables (`--orange: #ff6b1a`) and Tailwind CSS v4.
 - **Components**: Keep React components modular and clean inside `src/components/`.
-- **Linting**: Follow standard Next.js and ESLint rules (`npm run lint`).
+- **Linting**: Follow the project ESLint rules (`npm run lint`).
 - **SEO & Accessibility**: Ensure interactive elements have accessible labels and descriptive alt text.
 
 ---
 
 ## ❓ Questions or Bugs?
 
-If you find a bug or have a suggestion, please [open an issue](https://github.com/5araang/nextjs-cinematic-portfolio/issues).
+If you find a bug or have a suggestion, please open an issue in this repository.

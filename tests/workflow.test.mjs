@@ -16,7 +16,7 @@ test("contact messages move from invalid input to a trimmed message", () => {
 });
 
 test("every portfolio project keeps a title and an explicit link or none", () => {
-  const route = readFileSync(new URL("../src/app/api/contact/route.js", import.meta.url), "utf8");
+  const route = readFileSync(new URL("../server/api/contact/route.js", import.meta.url), "utf8");
   assert.match(route, /validateContact/);
   assert.match(route, /delivery:\s*['"]mailto['"]/);
   for (const work of profile.works) {

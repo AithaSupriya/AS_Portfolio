@@ -1,6 +1,6 @@
-# Bhargavi Karre — Software Developer
+# Aitha Supriya — Full Stack Developer
 
-> Software developer in Hyderabad. Featured projects are the live products Bhargavi lists on her portfolio.
+> Aitha Supriya is a full stack developer in Hyderabad who builds multi-tenant web applications and deploys AI agents on AWS.
 
 ## Projects
 
@@ -32,6 +32,9 @@ Website, admin portal, user portal, Android and iOS mobile apps, and Razorpay pa
 
 JavaScript, TypeScript, SQL, HTML5, CSS3, React.js, Tailwind CSS, Node.js, Express.js, PostgreSQL, REST APIs, Postman, OpenAI API, website automation, AWS S3, Razorpay, payment webhooks, multi-tenant auth, role-based access, QR and GPS attendance.
 
+### Anahata AI Platform — https://anahta.ai/
+Enterprise AI and learning management with chat, retrieval-augmented generation, and agent orchestration.
+
 ## Contact
 
-Hyderabad, India. Email bhargavi.karre21@gmail.com or karre.bhargavi21@gmail.com. LinkedIn https://www.linkedin.com/in/bhargavi-karre-3b6064234.
+Hyderabad, India. Email aithasupriya77@gmail.com. LinkedIn https://www.linkedin.com/in/aitha-supriya. GitHub https://github.com/AithaSupriya.

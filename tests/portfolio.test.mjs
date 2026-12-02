@@ -9,26 +9,22 @@ const { validateContact, escapeHtml } = require("../src/lib/contactMessage.js");
 const { adminPasswordMatches } = require("../src/lib/adminPassword.js");
 
 test("portfolio keeps facts from both resumes", () => {
-  assert.equal(profile.name, "Bhargavi Karre");
+  assert.equal(profile.name, "Aitha Supriya");
   assert.equal(profile.location, "Hyderabad, India");
   assert.equal(profile.phoneDisplay, undefined);
   assert.equal(profile.phoneTel, undefined);
   assert.equal(profile.whatsapp, undefined);
-  assert.deepEqual(profile.emails, [
-    "bhargavi.karre21@gmail.com",
-    "karre.bhargavi21@gmail.com",
-  ]);
-  assert.equal(profile.employer, "Visys Cloud Technologies");
+  assert.deepEqual(profile.emails, ["aithasupriya77@gmail.com"]);
+  assert.equal(profile.employer, "Visys Cloud Technologies India Pvt. Ltd.");
   assert.match(profile.employerPeriod, /October 2024/);
-  assert.equal(profile.school, "Megha Institute of Engineering and Technology for Women");
+  assert.equal(profile.school, "St. Mary’s Engineering College");
   assert.match(profile.schoolPeriod, /2019/);
   assert.match(profile.education, /B\.Tech/);
   const story = profile.bio.join(" ");
   assert.match(story, /TypeScript/);
-  assert.match(story, /Razorpay/);
+  assert.match(story, /AgentCore/);
   assert.match(story, /AWS S3/);
   const byId = Object.fromEntries(profile.works.map((work) => [work.id, work]));
-  assert.equal(profile.works.length, 8);
   assert.deepEqual(
     profile.works.map((work) => work.id),
     [
@@ -40,12 +36,14 @@ test("portfolio keeps facts from both resumes", () => {
       "krushi-schools",
       "vshiftx",
       "letterx",
+      "anahta-ai",
     ]
   );
+  assert.equal(byId["anahta-ai"].link, "https://anahta.ai/");
   assert.match(byId.ai4bazaar.services, /OpenAI/i);
   assert.match(byId.ai4bazaar.summary, /automation/i);
-  assert.ok(profile.integrations.some((item) => /openai/i.test(item)));
-  assert.equal(profile.aboutPhoto, "/photo/bhargavi-about.jpg");
+  assert.ok(profile.integrations.some((item) => /bedrock/i.test(item)));
+  assert.equal(profile.resumeUrl, "/Aitha-Supriya-Resume.pdf");
   assert.equal(byId.cinemates.link, "https://cinemates.in/");
   assert.match(byId.cinemates.description, /adminportal\.cinemates\.in/);
   assert.equal(byId.decorwithzest.link, "https://decorwithzest.com/");
@@ -59,7 +57,8 @@ test("portfolio keeps facts from both resumes", () => {
   const ids = profile.works.map((work) => work.id);
   assert.equal(new Set(ids).size, ids.length);
   for (const work of profile.works) {
-    assert.ok(work.title && work.summary && work.description);
+    assert.ok(work.title);
+    assert.ok(work.summary && work.description);
     if (work.link !== null) assert.match(work.link, /^https:\/\//);
   }
 });
@@ -90,10 +89,10 @@ test("tailwind v4 postcss plugin is configured so utility classes compile", () =
 });
 
 test("public pages no longer describe the template author", () => {
-  const hero = readFileSync(new URL("../src/components/Hero.jsx", import.meta.url), "utf8");
-  const about = readFileSync(new URL("../src/app/about/content.js", import.meta.url), "utf8");
-  const work = readFileSync(new URL("../src/components/Work.jsx", import.meta.url), "utf8");
-  const projects = readFileSync(new URL("../src/views/projects.jsx", import.meta.url), "utf8");
+  const hero = readFileSync(new URL("../frontend/src/components/Hero.jsx", import.meta.url), "utf8");
+  const about = readFileSync(new URL("../frontend/src/features/pages/about/content.js", import.meta.url), "utf8");
+  const work = readFileSync(new URL("../frontend/src/components/Work.jsx", import.meta.url), "utf8");
+  const projects = readFileSync(new URL("../frontend/src/features/views/projects.jsx", import.meta.url), "utf8");
   assert.doesNotMatch(hero, /Sarang/);
   assert.doesNotMatch(about, /Shopify|Kerala|Sarang/);
   assert.match(work, /profile\.works\.map/);
@@ -101,8 +100,8 @@ test("public pages no longer describe the template author", () => {
 });
 
 test("contact fields are labeled and the document language is set", () => {
-  const layout = readFileSync(new URL("../src/app/layout.js", import.meta.url), "utf8");
-  const contact = readFileSync(new URL("../src/views/contact.jsx", import.meta.url), "utf8");
+  const layout = readFileSync(new URL("../frontend/index.html", import.meta.url), "utf8");
+  const contact = readFileSync(new URL("../frontend/src/components/ContactForm.jsx", import.meta.url), "utf8");
   assert.match(layout, /<html lang="en"/);
   assert.match(contact, /htmlFor="contact-name"/);
   assert.match(contact, /id="contact-name"/);
@@ -111,11 +110,11 @@ test("contact fields are labeled and the document language is set", () => {
 });
 
 test("admin routes deny changes unless the configured password check passes", () => {
-  const login = readFileSync(new URL("../src/app/api/admin/login/route.js", import.meta.url), "utf8");
-  const works = readFileSync(new URL("../src/app/api/works/route.js", import.meta.url), "utf8");
+  const login = readFileSync(new URL("../server/api/admin/login/route.js", import.meta.url), "utf8");
+  const works = readFileSync(new URL("../server/api/works/route.js", import.meta.url), "utf8");
   assert.match(login, /adminPasswordMatches\(body\?\.password, process\.env\.ADMIN_PASSWORD\)/);
   assert.match(login, /JWT_SECRET\.length < 32/);
-  const guard = works.indexOf("if (!(await isAdmin()))");
+  const guard = works.indexOf("if (!(await isAdmin(request)))");
   const insert = works.indexOf(".insert(");
   assert.ok(guard > -1 && insert > guard);
 });

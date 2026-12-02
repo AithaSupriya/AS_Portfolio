@@ -13,7 +13,7 @@ const patterns = [
 
 function filesUnder(dir, found = []) {
   for (const name of readdirSync(dir)) {
-    if (name === "node_modules" || name === ".next") continue;
+    if (name === "node_modules" || name === "dist") continue;
     const path = join(dir, name);
     const stat = statSync(path);
     if (stat.isDirectory()) filesUnder(path, found);
@@ -24,7 +24,7 @@ function filesUnder(dir, found = []) {
 
 test("application source does not contain credential material", () => {
   const hits = [];
-  for (const path of filesUnder("src")) {
+  for (const path of ["src", "server", "frontend/src"].flatMap((dir) => filesUnder(dir))) {
     const text = readFileSync(path, "utf8");
     for (const pattern of patterns) {
       if (pattern.test(text)) hits.push(path);
@@ -34,8 +34,8 @@ test("application source does not contain credential material", () => {
 });
 
 test("contact HTML is escaped before it can be emailed", () => {
-  const route = readFileSync("src/app/api/contact/route.js", "utf8");
+  const mail = readFileSync("src/lib/mail.mjs", "utf8");
   const helper = readFileSync("src/lib/contactMessage.js", "utf8");
-  assert.match(route, /escapeHtml/);
+  assert.match(mail, /escapeHtml\(message\)/);
   assert.match(helper, /&lt;/);
 });

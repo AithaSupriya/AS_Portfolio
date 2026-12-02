@@ -8,14 +8,11 @@ node_modules/
 !.yarn/releases
 !.yarn/versions
 
-# ── Next.js / build ─────────────────────────────────────────────────────────
-/.next/
-/.next-build/
+# Build output
 /out/
 /build/
 /dist/
 *.tsbuildinfo
-next-env.d.ts
 
 # ── Environment & secrets (never commit real credentials) ───────────────────
 .env

@@ -1,12 +1,12 @@
-# ⚙️ Sarang — Installation & Configuration Manual
+# ⚙️ the portfolio — Installation & Configuration Manual
 
-This guide walks you through setting up **Sarang** locally, configuring your environment variables, and initializing your Supabase database.
+This guide walks you through setting up **the portfolio** locally, configuring your environment variables, and initializing your Supabase database.
 
 ---
 
 ## 📋 Prerequisites
 Make sure you have the following installed on your machine:
-* **Node.js** (v18.0.0 or higher)
+* **Node.js** (v22.12.0 or higher)
 * **npm** (v9.0.0 or higher) or **Yarn** / **pnpm**
 * A free **Supabase** account
 * A free **Resend** account (for contact email routing)
@@ -15,14 +15,10 @@ Make sure you have the following installed on your machine:
 
 ## 🚀 Local Installation
 
-Follow these steps to run Sarang on your local machine:
+Follow these steps to run the portfolio on your local machine:
 
 ```bash
-# 1. Clone the project repository
-git clone https://github.com/Saarangggg/nextjs-cinematic-portfolio.git
-cd nextjs-cinematic-portfolio
-
-# 2. Install dependencies
+# From the repository root, install dependencies
 npm install
 
 # 3. Create your environment configuration file
@@ -37,13 +33,17 @@ Once you have configured the environment variables and set up the database (see 
 ```bash
 npm run dev
 ```
-Open **`http://localhost:3000`** in your browser to inspect the application.
+Open the **Local** URL printed by Vite. It starts at port 5173 and tries the next port if that port is occupied. The command also starts the Node API service on port 3001 or an available fallback port. Vite proxies same-origin API requests so session cookies and contact submissions work through the React site.
+
+The React entry point and Vite configuration live in `frontend/`. Its `src/` directory contains `components/`, `features/`, `hooks/`, `services/`, `types/`, and `utils/`.
+
+To connect to an already running API service, set `PORTFOLIO_API_ORIGIN` before starting the frontend.
 
 ---
 
 ## 🗄️ Database Setup (Supabase)
 
-Sarang utilizes a relational PostgreSQL database on Supabase. To initialize the tables:
+the portfolio utilizes a relational PostgreSQL database on Supabase. To initialize the tables:
 
 1. Log into your [Supabase Dashboard](https://app.supabase.com/) and create a new project.
 2. Select your project, click on **SQL Editor** on the left menu, and click **New Query**.
@@ -131,18 +131,18 @@ Open the `.env.local` file you created in your root folder, and fill in the valu
 
 | Environment Variable | Description | Where to find / Example |
 | :--- | :--- | :--- |
-| **`NEXT_PUBLIC_SUPABASE_URL`** | Your Supabase project URL | Supabase Dashboard -> Project Settings -> API |
-| **`NEXT_PUBLIC_SUPABASE_ANON_KEY`** | Client anon key | Supabase Dashboard -> Project Settings -> API |
+| **`SUPABASE_URL`** | Your Supabase project URL | Supabase Dashboard -> Project Settings -> API |
+| **`SUPABASE_ANON_KEY`** | Client anon key | Supabase Dashboard -> Project Settings -> API |
 | **`SUPABASE_SERVICE_ROLE_KEY`** | Database administrator key | Supabase Dashboard -> Project Settings -> API |
 | **`RESEND_API_KEY`** | API key for routing contact emails | Resend Dashboard -> API Keys (`re_...`) |
 | **`ADMIN_PASSWORD`** | Admin panel sign-in password | Set a secure password for `/admin/login` |
 | **`JWT_SECRET`** | Random signing token string | Generate using the script below |
 | **`ADMIN_EMAIL`** | Target email for contact form alerts | e.g. `yourname@gmail.com` |
-| **`NEXT_PUBLIC_SITE_URL`** | The URL of your live site | e.g. `https://your-portfolio.com` |
-| **`NEXT_PUBLIC_WHATSAPP_NUMBER`** | Contact phone link destination | Format without `+` (e.g. `919876543210`) |
+| **`PORTFOLIO_SITE_URL`** | The URL of your live site | e.g. `https://your-portfolio.com` |
+| **`PORTFOLIO_WHATSAPP_NUMBER`** | Contact phone link destination | Format without `+` (e.g. `919876543210`) |
 | **`COMING_SOON_PASSWORD`** | Bypasses Coming Soon landing screen | Passcode to view dev progress |
-| **`NEXT_PUBLIC_GOOGLE_VERIFICATION`**| Google Search Console tag | Search Console -> HTML Tag content value |
-| **`NEXT_PUBLIC_BING_VERIFICATION`**  | Bing Webmaster Console tag | Webmaster Tools -> Content verification ID |
+| **`PORTFOLIO_GOOGLE_VERIFICATION`**| Google Search Console tag | Search Console -> HTML Tag content value |
+| **`PORTFOLIO_BING_VERIFICATION`**  | Bing Webmaster Console tag | Webmaster Tools -> Content verification ID |
 
 ### 🔑 Generating your `JWT_SECRET`
 
@@ -164,19 +164,22 @@ Copy the generated 64-character hex string and paste it as the value for `JWT_SE
 
 ## 🌍 Production Deployments
 
-### Vercel (Recommended)
-1. Push your local project to a GitHub, GitLab, or Bitbucket repository.
-2. Visit [Vercel](https://vercel.com/new) and log in.
-3. Import your project repository.
-4. Expand **Environment Variables** and add all variables listed in the `.env.local` table above.
-5. Click **Deploy**.
+### Vercel
 
-### Manual Server Build
-To compile the portfolio for self-hosting or node VPS deployment:
+Import the repository as one Vercel project with the repository root as the Root Directory. The included `vercel.json` sets the Vite build command, serves `dist/`, and routes API requests to the Express function.
+
+- Set the project Node version to 22.x or newer.
+- Add `PORTFOLIO_SITE_URL` for your public HTTPS URL. Add the admin, Supabase, and email variables above for the features you use. Store credentials in Vercel's Environment Variables settings.
+- Deploy and check a direct project link, `/api/works`, and the signed-out admin redirect. Use the Resend API option for contact email.
+- Vercel Functions have a default 4.5 MB request limit. Keep admin uploads and email attachments below that limit, allowing room for multipart overhead.
+
+### Node hosting
+
+The production server serves the built React app, API, and metadata on the same port.
+
 ```bash
-# Compile and optimize for production
 npm run build
-
-# Start production server
-npm run start
+npm start
 ```
+
+Set `PORT` to override 5173 and `PORTFOLIO_HOST` to set the bind address. Put an HTTPS reverse proxy in front of the server for public hosting.

@@ -1,16 +1,20 @@
-import { dirname } from "node:path";
-import { fileURLToPath } from "node:url";
-import { FlatCompat } from "@eslint/eslintrc";
+import js from "@eslint/js";
+import react from "eslint-plugin-react";
 
-const compat = new FlatCompat({
-  baseDirectory: dirname(fileURLToPath(import.meta.url)),
-});
-
-const eslintConfig = [
+export default [
+  { ignores: ["dist/**", "public/**", "coverage/**"] },
   {
-    ignores: ["node_modules/**", ".next/**", ".next-build/**", "public/**", "coverage/**"],
+    files: ["**/*.{js,jsx,mjs}"],
+    languageOptions: {
+      ecmaVersion: "latest",
+      parserOptions: { ecmaFeatures: { jsx: true } },
+    },
+    plugins: { react },
+    rules: {
+      "no-dupe-keys": js.configs.recommended.rules["no-dupe-keys"],
+      "no-unreachable": js.configs.recommended.rules["no-unreachable"],
+      "react/jsx-no-undef": "error",
+      "react/jsx-no-duplicate-props": "error",
+    },
   },
-  ...compat.extends("next/core-web-vitals"),
 ];
-
-export default eslintConfig;

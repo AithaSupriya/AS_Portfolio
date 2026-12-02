@@ -10,7 +10,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.0.0] - 2026-07-29
 
 ### 🚀 Added
-- **Next.js 16 & React 19 Engine**: Built on Next.js App Router architecture.
 - **Scroll-Driven Video Scrubbing**: Frame-accurate canvas video scrubbing synced to user scrolling speeds.
 - **GSAP 3 Animation System**: 120fps smooth scroll-triggered animations and magnetic cursor interactions.
 - **Collapsible Admin Dashboard**: Administrative CMS sidebar with desktop collapse state (`localStorage` persistence) and mobile blur drawer.

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm ci --include=dev",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/api/:apiEndpoint*", "destination": "/api/dispatch?_portfolio_route=api/:apiEndpoint*" },
+    { "source": "/robots.txt", "destination": "/api/dispatch?_portfolio_route=robots.txt" },
+    { "source": "/sitemap.xml", "destination": "/api/dispatch?_portfolio_route=sitemap.xml" },
+    { "source": "/manifest.webmanifest", "destination": "/api/dispatch?_portfolio_route=manifest.webmanifest" },
+    { "source": "/((?!api(?:/|$)|.*\\.[^/]+$).*)", "destination": "/index.html" }
+  ]
+}

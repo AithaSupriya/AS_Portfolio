@@ -1,80 +1,86 @@
 {
-  "name": "Bhargavi Karre",
-  "shortName": "Bhargavi",
-  "heroName": "Bhargavi.",
-  "role": "Software Developer",
+  "name": "Aitha Supriya",
+  "shortName": "Supriya",
+  "heroName": "Supriya.",
+  "role": "Full Stack Developer",
   "location": "Hyderabad, India",
   "emails": [
-    "bhargavi.karre21@gmail.com",
-    "karre.bhargavi21@gmail.com"
+    "aithasupriya77@gmail.com"
   ],
-  "linkedin": "https://www.linkedin.com/in/bhargavi-karre-3b6064234",
-  "linkedinLabel": "linkedin.com/in/bhargavi-karre-3b6064234",
-  "resumeUrl": "/Bhargavi-Karre-Resume.pdf",
-  "resumeAltUrl": "/Bhargavi-Karre-Resume.pdf",
-  "resumeAltLabel": "Earlier resume",
-  "handle": "bhargavi",
-  "cardTitle": "Software Developer",
-  "avatar": "/photo/bhargavi-about.jpg",
-  "aboutPhoto": "/photo/bhargavi-about.jpg",
+  "linkedin": "https://www.linkedin.com/in/aitha-supriya",
+  "linkedinLabel": "linkedin.com/in/aitha-supriya",
+  "resumeUrl": "/Aitha-Supriya-Resume.pdf",
+  "handle": "AithaSupriya",
+  "cardTitle": "Full Stack Developer",
   "backdrop": "/photo/backdrop.png",
-  "employer": "Visys Cloud Technologies",
+  "employer": "Visys Cloud Technologies India Pvt. Ltd.",
   "employerPeriod": "October 2024 – Present",
   "education": "B.Tech Computer Science and Engineering",
-  "school": "Megha Institute of Engineering and Technology for Women",
-  "schoolPeriod": "2019 – 2023",
+  "school": "St. Mary’s Engineering College",
+  "schoolPeriod": "June 2019 – July 2023",
   "sectionAbout": "About Me",
   "heading": {
     "line1": "Building",
     "line2": "production",
     "line3": "software."
   },
-  "heroLabel": "Software Developer · Hyderabad",
+  "heroLabel": "Full Stack Developer · Hyderabad",
   "heroLines": [
-    "I am a *software developer* with *2 years* of experience building production web applications in *React.js*, *Node.js*, *Express.js*, and *PostgreSQL*.",
-    "I work through requirement analysis, development, testing, deployment, and production support for *workforce SaaS*, *healthcare*, and *booking* products.",
-    "Recent work includes *multi-tenant* portals, *QR* and *GPS* attendance, *Razorpay* payments, and *AWS S3* file storage at Visys Cloud Technologies."
+    "I build full-stack applications with *React.js*, *Node.js*, *Express.js*, and *PostgreSQL*.",
+    "I design *REST APIs* and secure *multi-tenant SaaS* applications with JWT, role-based access, and Amazon Cognito.",
+    "I deploy *TypeScript AI agents* on *Amazon Bedrock AgentCore* and provision AWS infrastructure with *CDK*."
   ],
   "bio": [
-    "I am a *software developer* in *Hyderabad* with *2 years* of experience on production web applications. I build *React.js* interfaces and *Node.js* / *Express.js* REST APIs on *PostgreSQL*, and I stay with the work through testing, deployment, and production support.",
-    "At *Visys Cloud Technologies* since *October 2024*, I have implemented *multi-tenant authentication* and *role-based access* for company and employee portals, with *schema-based* isolation between tenants.",
-    "That work includes workforce attendance with *QR punch-in/out*, *GPS geofencing*, and live-photo verification, plus leave, payroll, and branch reporting. I have also delivered theater booking with *Razorpay* payments, webhooks, and duplicate-booking checks, and in-house products such as *Ai4bazaar* with *OpenAI*-powered *website automation*, lead workflows, and admin tooling.",
-    "I use *JavaScript*, *TypeScript*, *SQL*, *HTML5*, *CSS3*, and *Tailwind CSS*, with *AWS S3* for file storage. I hold a *B.Tech* in Computer Science and Engineering from *Megha Institute of Engineering and Technology for Women* (*2019–2023*). Day-to-day tools are Visual Studio Code and Postman."
+    "I am a full stack developer based in *Hyderabad*. At *Visys Cloud Technologies*, I build React interfaces and REST APIs, implement JWT and role-based access, and work on PostgreSQL-backed applications with tenant isolation.",
+    "I integrate *AWS S3* using presigned URLs and build mobile application features with *React Native*. I also work with *Amazon Cognito*, *AWS CDK*, and *DynamoDB*.",
+    "For *KiTES*, I deployed two TypeScript agents on *Amazon Bedrock AgentCore* with managed memory and integrated them with the Anahata learning APIs.",
+    "I previously interned at *ScaleOrange Technologies*, building web interfaces and APIs with Node.js, Express.js, and MongoDB. I hold a *B.Tech in Computer Science and Engineering* from *St. Mary’s Engineering College*."
   ],
   "experience": [
     {
-      "role": "Software Developer · Visys Cloud Technologies",
-      "period": "October 2024 – Present · Hyderabad · Full-time"
+      "role": "Associate Software Developer · Visys Cloud Technologies India Pvt. Ltd.",
+      "period": "October 2024 – Present · Hyderabad"
+    },
+    {
+      "role": "Junior Software Developer Intern · ScaleOrange Technologies Pvt. Ltd.",
+      "period": "January 2024 – June 2024 · Hyderabad"
     },
     {
       "role": "B.Tech Computer Science and Engineering",
-      "period": "Megha Institute of Engineering and Technology for Women · 2019 – 2023",
+      "period": "St. Mary’s Engineering College · June 2019 – July 2023",
       "kind": "education"
     }
   ],
   "skills": [
     "JavaScript",
     "TypeScript",
-    "SQL",
+    "React.js",
+    "React Native",
     "HTML5",
     "CSS3",
-    "React.js",
-    "Tailwind CSS",
+    "Material UI",
     "Node.js",
     "Express.js",
-    "PostgreSQL",
     "REST APIs",
-    "Postman"
+    "PostgreSQL",
+    "MySQL",
+    "MongoDB",
+    "DynamoDB",
+    "Git"
   ],
   "integrations": [
-    "OpenAI API",
-    "Website automation",
+    "Amazon Bedrock",
+    "AgentCore",
+    "AWS CDK",
+    "Amazon Cognito",
     "AWS S3",
-    "Razorpay",
-    "Payment webhooks",
-    "Multi-tenant auth",
-    "Role-based access",
-    "QR & GPS attendance"
+    "AWS Lambda",
+    "API Gateway",
+    "CloudWatch",
+    "CodeArtifact",
+    "JWT",
+    "RBAC",
+    "RAG"
   ],
   "works": [
     {
@@ -182,6 +188,18 @@
       "summary": "Letter.io platform—website, admin and user portals, Android and iOS apps, and Razorpay payments.",
       "description": "Worked on the website, admin portal, user portal, Android application, iOS application, and Razorpay payment integration. Product site: https://letter.io/. Includes website, admin portal, user portal, Android and iOS mobile apps, and Razorpay payments.",
       "has_mobile": true
+    },
+    {
+      "id": "anahta-ai",
+      "title": "Anahata AI Platform",
+      "category": "Website",
+      "link": "https://anahta.ai/",
+      "visible": true,
+      "services": "AWS, TypeScript, AWS CDK, Amazon Bedrock, Amazon Cognito, DynamoDB, LangGraph",
+      "summary": "Enterprise AI and learning management platform with chat, retrieval-augmented generation, and agent orchestration.",
+      "description": "Contributed to chat, retrieval-augmented generation, and agent orchestration with Amazon Bedrock, LangGraph, and WebSocket streaming. Integrated multi-tenant authentication with Amazon Cognito and worked on REST APIs and AWS CDK deployments across environments."
     }
-  ]
+  ],
+  "github": "https://github.com/AithaSupriya",
+  "summary": "Aitha Supriya is a full stack developer in Hyderabad who builds multi-tenant web applications and deploys AI agents on AWS."
 }

@@ -1,25 +1,25 @@
 {
-  "name": "bhargavi-karre-portfolio",
+  "name": "aitha-supriya-portfolio",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 3000",
-    "build": "next build",
-    "start": "next start -p 3000",
+    "dev": "node scripts/react-server.mjs",
+    "build": "vite build --config frontend/vite.config.mjs",
+    "start": "node server/index.mjs --production",
     "start:prod": "npm run build && npm run start",
     "lint": "eslint . --max-warnings 0",
     "test": "node --test tests/portfolio.test.mjs"
   },
   "engines": {
-    "node": ">=18.18.0"
+    "node": ">=22.12.0"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",
     "@react-three/postprocessing": "^3.0.4",
-    "@supabase/auth-helpers-nextjs": "^0.15.0",
     "@supabase/supabase-js": "^2.105.4",
-    "@vercel/analytics": "^2.0.1",
+    "cookie": "^1.1.1",
+    "express": "^5.3.0",
     "framer-motion": "^12.38.0",
     "gsap": "^3.15.0",
     "jose": "^6.2.3",
@@ -27,24 +27,26 @@
     "maath": "^0.10.8",
     "mongoose": "^9.6.2",
     "motion": "^12.38.0",
-    "next": "^15.5.28",
     "nodemailer": "^10.3.1",
     "ogl": "^1.0.11",
     "postprocessing": "^6.39.1",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-icons": "^5.6.0",
+    "react-router-dom": "^7.18.7",
     "resend": "^6.12.3",
     "sharp": "^0.35.5",
     "three": "^0.184.0"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
     "@tailwindcss/postcss": "^4",
     "@types/nodemailer": "^8.0.2",
-    "critters": "^0.0.23",
+    "@vitejs/plugin-react": "^4.7.0",
     "eslint": "^9",
-    "eslint-config-next": "^15.5.28",
-    "tailwindcss": "^4"
+    "tailwindcss": "^4",
+    "vite": "^6.4.6"
   },
   "overrides": {
     "postcss": "8.5.31"

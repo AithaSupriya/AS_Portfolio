@@ -7,7 +7,7 @@ const profile = require("../src/data/profile.json");
 const syntaxFiles = [
   "src/lib/contactMessage.js",
   "src/lib/adminPassword.js",
-  "src/data/profile.js",
+  "src/data/profile.mjs",
   "src/lib/siteMetadata.js",
   "scripts/quality-static.mjs",
 ];
@@ -17,8 +17,8 @@ for (const file of syntaxFiles) {
   if (result.status !== 0) process.exit(result.status || 1);
 }
 
-if (!Array.isArray(profile.works) || profile.works.length !== 8) {
-  console.error("profile.works must list exactly 8 featured projects");
+if (!Array.isArray(profile.works) || profile.works.length !== 9) {
+  console.error("profile.works must list exactly 9 featured projects");
   process.exit(1);
 }
 
@@ -39,7 +39,7 @@ for (const work of profile.works) {
   }
 }
 
-if (!ids.has("ai4bazaar") || !ids.has("vshiftx") || !ids.has("cinemates")) {
+if (!ids.has("ai4bazaar") || !ids.has("vshiftx") || !ids.has("cinemates") || !ids.has("anahta-ai")) {
   console.error("required projects are missing");
   process.exit(1);
 }
