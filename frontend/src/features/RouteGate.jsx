@@ -22,6 +22,18 @@ export default function RouteGate() {
   }, [normalizedPath, pathname, protectedRoute]);
 
   if (normalizedPath === "/coming-soon" || normalizedPath === "/admin/login") return <Outlet />;
-  if (result?.pathname !== pathname) return null;
+
+  // Public pages render immediately instead of waiting on the navigation
+  // check (which could hold first paint for up to its 1.5s timeout and show
+  // a blank "Loading page…" screen). If the check later returns a redirect
+  // (e.g. maintenance mode), it is applied as soon as it resolves.
+  if (!protectedRoute) {
+    if (result?.pathname === pathname && result.redirect) {
+      return <Navigate to={result.redirect} replace />;
+    }
+    return <Outlet />;
+  }
+
+  if (result?.pathname !== pathname) return <p role="status" className="px-6 pt-28 text-white/75">Loading page…</p>;
   return result.redirect ? <Navigate to={result.redirect} replace /> : <Outlet />;
 }

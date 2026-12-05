@@ -16,7 +16,8 @@ test("portfolio keeps facts from both resumes", () => {
   assert.equal(profile.whatsapp, undefined);
   assert.deepEqual(profile.emails, ["aithasupriya77@gmail.com"]);
   assert.equal(profile.employer, "Visys Cloud Technologies India Pvt. Ltd.");
-  assert.match(profile.employerPeriod, /October 2024/);
+  assert.equal(profile.employerPeriod, "Oct 2024 \u2013 Oct 2026");
+  assert.match(profile.experience[0].role, /^Software Engineer/);
   assert.equal(profile.school, "St. Mary’s Engineering College");
   assert.match(profile.schoolPeriod, /2019/);
   assert.match(profile.education, /B\.Tech/);
@@ -28,19 +29,20 @@ test("portfolio keeps facts from both resumes", () => {
   assert.deepEqual(
     profile.works.map((work) => work.id),
     [
-      "cinemates",
-      "decorwithzest",
       "scan4discount",
+      "cinemates",
+      "vshiftx",
+      "anahata-ai",
+      "decorwithzest",
       "ai4adwala",
       "ai4bazaar",
-      "krushi-schools",
-      "vshiftx",
-      "letterx",
-      "anahta-ai",
+      "otix",
     ]
   );
-  assert.equal(byId["anahta-ai"].link, "https://anahta.ai/");
-  assert.match(byId.ai4bazaar.services, /OpenAI/i);
+  assert.equal(byId["anahata-ai"].link, "https://anahata.ai/");
+  assert.equal(byId.ai4bazaar.link, null);
+  assert.match(byId.scan4discount.contribution, /200\+ APIs.*33 loyalty APIs/);
+  assert.match(byId.cinemates.contribution, /35%/);
   assert.match(byId.ai4bazaar.summary, /automation/i);
   assert.ok(profile.integrations.some((item) => /bedrock/i.test(item)));
   assert.equal(profile.resumeUrl, "/Aitha-Supriya-Resume.pdf");
@@ -50,15 +52,16 @@ test("portfolio keeps facts from both resumes", () => {
   assert.equal(byId.scan4discount.link, "https://scan4discount.com/");
   assert.match(byId.scan4discount.services, /Android/i);
   assert.equal(byId.ai4adwala.link, "https://www.ai4adwala.com/");
-  assert.equal(byId["krushi-schools"].link, "https://krushigroupofschools.com/");
   assert.equal(byId.vshiftx.link, "https://vshiftx.com/");
-  assert.equal(byId.letterx.link, "https://letter.io/");
-  assert.match(byId.letterx.services, /iOS/i);
+  assert.equal(byId.otix.link, null);
+  assert.match(byId.otix.services, /RBAC/);
   const ids = profile.works.map((work) => work.id);
   assert.equal(new Set(ids).size, ids.length);
   for (const work of profile.works) {
     assert.ok(work.title);
-    assert.ok(work.summary && work.description);
+    assert.ok(work.summary && work.description && work.contribution);
+    assert.ok(work.features.length >= 3 && work.features.length <= 6);
+    assert.doesNotMatch(JSON.stringify(work), /project sheet|LangGraph|OpenAI/i);
     if (work.link !== null) assert.match(work.link, /^https:\/\//);
   }
 });
@@ -95,7 +98,8 @@ test("public pages no longer describe the template author", () => {
   const projects = readFileSync(new URL("../frontend/src/features/views/projects.jsx", import.meta.url), "utf8");
   assert.doesNotMatch(hero, /Sarang/);
   assert.doesNotMatch(about, /Shopify|Kerala|Sarang/);
-  assert.match(work, /profile\.works\.map/);
+  assert.match(work, /profile\.works\.find/);
+  assert.match(work, /href="\/projects"/);
   assert.doesNotMatch(projects, /WORKFORCE/);
 });
 

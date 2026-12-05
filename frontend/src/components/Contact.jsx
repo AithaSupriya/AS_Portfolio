@@ -134,7 +134,7 @@ export default function Contact({ standalone = false }) {
 
             <div className="flex flex-col gap-1.5">
               <label htmlFor="home-contact-reason" className="text-[10px] text-white/30 tracking-[0.3em] uppercase">
-                Reason
+                Message
               </label>
               <textarea
                 id="home-contact-reason"

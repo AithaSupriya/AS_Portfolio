@@ -1,6 +1,6 @@
 import {
   SiReact, SiJavascript, SiTailwindcss, SiHtml5, SiCss, SiTypescript,
-  SiNodedotjs, SiExpress, SiPostgresql, SiPostman, SiRazorpay, SiOpenai,
+  SiNodedotjs, SiExpress, SiPostgresql, SiPostman, SiRazorpay,
 } from "react-icons/si";
 import { TbSql, TbApi, TbLock, TbQrcode, TbMapPin, TbWebhook, TbBrandAws, TbRobot } from "react-icons/tb";
 import profile from "@/data/profile.json";
@@ -29,7 +29,10 @@ export const TECH = [
 ];
 
 export const CREATIVE = [
-  { name: "OpenAI", icon: SiOpenai, color: "#10A37F" },
+  { name: "Amazon Bedrock", icon: TbBrandAws, color: "#FF9900" },
+  { name: "AgentCore", icon: TbBrandAws, color: "#FF9900" },
+  { name: "Strands SDK", icon: TbRobot, color: "#ff6b1a" },
+  { name: "RAG", icon: TbRobot, color: "#ff6b1a" },
   { name: "Web automation", icon: TbRobot, color: "#ff6b1a" },
   { name: "AWS S3", icon: TbBrandAws, color: "#FF9900" },
   { name: "Razorpay", icon: SiRazorpay, color: "#FFFFFF" },

@@ -113,7 +113,7 @@ export default function Navbar() {
                 <Link
                   href={href}
                   prefetch
-                  className={`px-4 py-2 transition-all duration-300 ${active ? "text-[#ff6b1a]" : "text-white/50 hover:text-white/80"}`}
+                  className={`px-4 py-2 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b1a] ${active ? "text-[#ff6b1a]" : "text-white/50 hover:text-white/80"}`}
                 >
                   {label}
                 </Link>
@@ -124,7 +124,7 @@ export default function Navbar() {
             <button 
               suppressHydrationWarning
               onClick={() => setIsContactOpen(true)}
-              className="px-5 py-2 bg-[#ff6b1a] text-black font-bold rounded-full hover:bg-white hover:text-black transition-colors duration-300 flex items-center gap-2"
+              className="px-5 py-2 bg-[#ff6b1a] text-black font-bold rounded-full hover:bg-white hover:text-black transition-colors duration-300 flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
             >
               Start Now
             </button>

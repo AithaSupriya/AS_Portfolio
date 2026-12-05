@@ -48,7 +48,7 @@ export default function ContactPage() {
 
         <div className="flex w-full md:w-[58%] pl-0 md:pl-6 mt-16 md:mt-0 flex-col justify-end text-right">
           <h1
-            className="font-black tracking-tighter leading-[0.88]"
+            className="hidden md:block font-black tracking-tighter leading-[0.88]"
             style={{ fontSize: "clamp(2.6rem, 5.5vw, 6.5rem)" }}
           >
             <span className="block text-white">Let&apos;s talk</span>

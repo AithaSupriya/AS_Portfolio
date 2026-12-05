@@ -82,7 +82,7 @@ export default function ContactForm() {
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor="contact-reason" className="text-[10px] text-white/60 tracking-[0.3em] uppercase">
-          Reason
+          Message
         </label>
         <textarea
           id="contact-reason"

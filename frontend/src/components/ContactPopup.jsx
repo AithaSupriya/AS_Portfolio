@@ -96,6 +96,7 @@ export default function ContactPopup({ isOpen, onClose }) {
             onChange={(e) => setEmail(e.target.value)}
           />
           <textarea
+            aria-label="Message"
             className={inputCls + " resize-none"}
             rows={4}
             placeholder="What would you like to discuss?"

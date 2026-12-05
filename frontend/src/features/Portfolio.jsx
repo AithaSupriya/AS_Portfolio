@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from "react";
-import { Outlet, Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
+import profile from "@/data/profile.json";
 import SiteChrome from "@/components/SiteChrome";
 import TrackVisit from "@/components/TrackVisit";
 import { buildJsonLd } from "@/lib/siteMetadata";
@@ -27,7 +28,8 @@ export default function Portfolio() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
-    const section = { "/about": "About", "/projects": "Projects", "/contact": "Contact" }[pathname];
+    const project = profile.works.find((work) => pathname.replace(/\/$/, "") === `/project/${work.id}`);
+    const section = project?.title ?? { "/about": "About", "/projects": "Projects", "/contact": "Contact" }[pathname];
     document.title = section ? `${section} — Aitha Supriya` : "Aitha Supriya — Full Stack Developer";
   }, [pathname]);
 
@@ -37,12 +39,13 @@ export default function Portfolio() {
       <TrackVisit />
       <SiteChrome />
       <div className="bottom-blur" aria-hidden="true" />
-      <Suspense fallback={null}>
+      <Suspense fallback={<p role="status" className="px-6 pt-28 text-white/75">Loading page…</p>}>
         <Routes>
           <Route element={<RouteGate />}>
             <Route index element={<Home />} />
             <Route path="about" element={<About />} />
             <Route path="projects" element={<Projects />} />
+            <Route path="project/anahta-ai" element={<Navigate to="/project/anahata-ai" replace />} />
             <Route path="project/:id" element={<Project />} />
             <Route path="contact" element={<Contact />} />
             <Route path="coming-soon" element={<ComingSoon />} />

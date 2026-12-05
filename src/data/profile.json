@@ -14,7 +14,7 @@
   "cardTitle": "Full Stack Developer",
   "backdrop": "/photo/backdrop.png",
   "employer": "Visys Cloud Technologies India Pvt. Ltd.",
-  "employerPeriod": "October 2024 – Present",
+  "employerPeriod": "Oct 2024 – Oct 2026",
   "education": "B.Tech Computer Science and Engineering",
   "school": "St. Mary’s Engineering College",
   "schoolPeriod": "June 2019 – July 2023",
@@ -31,15 +31,15 @@
     "I deploy *TypeScript AI agents* on *Amazon Bedrock AgentCore* and provision AWS infrastructure with *CDK*."
   ],
   "bio": [
-    "I am a full stack developer based in *Hyderabad*. At *Visys Cloud Technologies*, I build React interfaces and REST APIs, implement JWT and role-based access, and work on PostgreSQL-backed applications with tenant isolation.",
+    "I am a full stack developer based in *Hyderabad*. At *Visys Cloud Technologies*, I built React interfaces and REST APIs, implemented JWT and role-based access, and worked on PostgreSQL-backed applications with tenant isolation.",
     "I integrate *AWS S3* using presigned URLs and build mobile application features with *React Native*. I also work with *Amazon Cognito*, *AWS CDK*, and *DynamoDB*.",
     "For *KiTES*, I deployed two TypeScript agents on *Amazon Bedrock AgentCore* with managed memory and integrated them with the Anahata learning APIs.",
     "I previously interned at *ScaleOrange Technologies*, building web interfaces and APIs with Node.js, Express.js, and MongoDB. I hold a *B.Tech in Computer Science and Engineering* from *St. Mary’s Engineering College*."
   ],
   "experience": [
     {
-      "role": "Associate Software Developer · Visys Cloud Technologies India Pvt. Ltd.",
-      "period": "October 2024 – Present · Hyderabad"
+      "role": "Software Engineer · Visys Cloud Technologies India Pvt. Ltd.",
+      "period": "Oct 2024 – Oct 2026 · Hyderabad"
     },
     {
       "role": "Junior Software Developer Intern · ScaleOrange Technologies Pvt. Ltd.",
@@ -71,6 +71,7 @@
   "integrations": [
     "Amazon Bedrock",
     "AgentCore",
+    "Strands SDK",
     "AWS CDK",
     "Amazon Cognito",
     "AWS S3",
@@ -84,120 +85,290 @@
   ],
   "works": [
     {
+      "id": "scan4discount",
+      "title": "scan4discount",
+      "category": "Loyalty SaaS",
+      "client": "Visys Cloud Technologies",
+      "link": "https://scan4discount.com/",
+      "image_url": "/projects/scan4discount-home.jpg",
+      "visible": true,
+      "services": "PostgreSQL, REST APIs, Razorpay, Web, Android",
+      "summary": "Multi-tenant discount and loyalty platform with 200+ RESTful APIs across 10 business modules, a PostgreSQL schema per tenant, and Razorpay subscriptions.",
+      "description": "scan4discount is a multi-tenant discount and loyalty platform spanning a public website, an admin portal, and an Android app, with workflows for India and the US. Its backend exposes 200+ RESTful APIs across 10 business modules, secured with JWT authentication and role-based access control, on a PostgreSQL schema-per-tenant architecture.",
+      "has_mobile": true,
+      "stack": [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "PostgreSQL",
+        "Razorpay",
+        "AWS S3"
+      ],
+      "contribution": "I built 200+ APIs for scan4discount, including 33 loyalty APIs. I worked on the PostgreSQL schema-per-tenant setup with JWT and role-based access, and integrated Razorpay subscriptions across 3 billing cycles and 6 webhook events.",
+      "features": [
+        "200+ RESTful APIs across 10 business modules",
+        "JWT authentication with role-based access control (RBAC)",
+        "PostgreSQL schema-per-tenant isolation — 25 tables and 26 indexes per tenant template",
+        "33 loyalty and discount APIs",
+        "Razorpay subscription management across 3 billing cycles and 6 webhook events"
+      ],
+      "engineering": [
+        {
+          "title": "Secured API surface",
+          "detail": "All 200+ APIs across the 10 business modules sit behind JWT authentication with role-based access control, so each tenant and role only reaches the data it is allowed to."
+        }
+      ],
+      "problem": "A discount and loyalty platform had to serve many businesses from one system — a public website, an admin portal, and an Android app, with workflows for India and the US — while keeping every tenant's data separate and secure.",
+      "role": "Software Engineer · Visys Cloud Technologies",
+      "outcome": {
+        "stats": [
+          {
+            "value": "200+",
+            "label": "RESTful APIs"
+          },
+          {
+            "value": "10",
+            "label": "Business modules"
+          },
+          {
+            "value": "33",
+            "label": "Loyalty & discount APIs"
+          },
+          {
+            "value": "25 / 26",
+            "label": "Tables / indexes per tenant"
+          }
+        ],
+        "text": "The platform runs as a public website, an admin portal, and an Android app. Tenant data stays isolated in its own PostgreSQL schema, and Razorpay subscriptions are managed across 3 billing cycles and 6 webhook events."
+      },
+      "challenges": [
+        {
+          "title": "Isolating every tenant's data",
+          "detail": "Each tenant gets its own PostgreSQL schema, created from a template of 25 tables and 26 indexes. Connection pooling and transactional queries keep tenant data separated and consistent."
+        },
+        {
+          "title": "Keeping subscriptions in sync",
+          "detail": "33 dedicated loyalty and discount APIs power the offers engine, and Razorpay subscription management covers 3 billing cycles, kept in sync through 6 webhook events."
+        }
+      ]
+    },
+    {
       "id": "cinemates",
       "title": "Cinemates",
       "category": "Booking",
       "client": "Visys Cloud Technologies",
-      "year": "2024–Present",
       "link": "https://cinemates.in/",
-      "image_url": "/projects/cinemates.png",
+      "image_url": "/projects/cinemates-home.jpg",
       "visible": true,
       "services": "React.js, Node.js, PostgreSQL, REST APIs, Razorpay, AWS S3",
-      "summary": "Private theater booking with Razorpay payments, webhooks, coupons, and PostgreSQL checks that block duplicate bookings. Includes the client admin portal.",
-      "description": "Theaters needed booking, payments, coupons, and inventory in one flow without double-booking seats or slots. I built the customer booking flow and theater admin, integrated Razorpay payments and webhooks, added coupon workflows, and used PostgreSQL transaction checks to prevent duplicate bookings. AWS S3 stores files, and I supported production monitoring of the booking flow. The same work includes the complete Cinemates admin portal (https://adminportal.cinemates.in/) and documentation of that admin for the client."
-    },
-    {
-      "id": "decorwithzest",
-      "title": "Decor with Zest",
-      "category": "Client",
-      "client": "Client project",
-      "year": "2024–Present",
-      "link": "https://decorwithzest.com/",
-      "image_url": "/projects/zest-enterprises.png",
-      "visible": true,
-      "services": "Admin, Website",
-      "summary": "Complete decor and interiors site with table design and UI across admin and public pages.",
-      "description": "Worked on the complete project, including table design and UI. The project sheet does not list a URL. Public site: https://decorwithzest.com/."
-    },
-    {
-      "id": "scan4discount",
-      "title": "scan4discount",
-      "category": "In-house",
-      "client": "Visys Cloud Technologies",
-      "year": "2024–Present",
-      "link": "https://scan4discount.com/",
-      "image_url": "/projects/scan4discount.png",
-      "visible": true,
-      "services": "Admin, Website, Android, mobile app QA",
-      "summary": "Public website, admin portal, and Android app—testing, blog/FAQ features, and India/US rollout work.",
-      "description": "Delivered work across the scan4discount website (https://scan4discount.com/), admin portal, and Android mobile app. Added blog and FAQ components on the website and admin, fixed admin bugs, and ran structured QA (including bug reports with 50+ issues). Enhanced India and USA flows—feature work, customer inventory, and documentation for the mobile and web surfaces.",
-      "has_mobile": true
-    },
-    {
-      "id": "ai4adwala",
-      "title": "Ai4Adwala",
-      "category": "In-house",
-      "client": "Visys Cloud Technologies",
-      "year": "2024–Present",
-      "link": "https://www.ai4adwala.com/",
-      "image_url": "/projects/ai4adwala.png",
-      "visible": true,
-      "services": "Website, Razorpay",
-      "summary": "Razorpay onboarding that emails login credentials after payment.",
-      "description": "Implemented client onboarding and payment for the marketing-team website with Razorpay, automatic login credentials, and email delivery of those credentials after payment. Public site: https://www.ai4adwala.com/."
-    },
-    {
-      "id": "ai4bazaar",
-      "title": "Ai4bazaar",
-      "category": "In-house",
-      "client": "Visys Cloud Technologies",
-      "year": "2024–Present",
-      "link": null,
-      "image_url": "/projects/ai4bazaar.png",
-      "visible": true,
-      "services": "Admin, Website, OpenAI, website automation",
-      "summary": "In-house marketplace admin with OpenAI-powered website automation, lead workflows, and admin performance work.",
-      "description": "Worked on the Ai4bazaar admin portal and website: image optimization in admin, codebase restructuring for maintainability, and strategy planning with lead management. Built website automation flows integrated with the OpenAI API for content and operational tasks, and documented the complete admin for the team. Also contributed lead outreach and strategy notes recorded on the project sheet."
-    },
-    {
-      "id": "krushi-schools",
-      "title": "Krushi Group of Schools",
-      "category": "Client",
-      "client": "Client project",
-      "year": "2024–Present",
-      "link": "https://krushigroupofschools.com/",
-      "image_url": "/projects/krushi-schools.png",
-      "visible": true,
-      "services": "Admin, Website",
-      "summary": "Made site pages dynamic, including home, results, blogs, and the academic calendar.",
-      "description": "Made the website pages dynamic, including the home page, topper results, blogs, and academic calendars, and added missing functionality. Public site: https://krushigroupofschools.com/."
+      "summary": "Private theater booking with Razorpay payments and PostgreSQL booking checks. Improved booking performance by approximately 35%.",
+      "engineering": [
+        {
+          "title": "Customer and staff workflows",
+          "detail": "I built the customer booking flow and the theater admin, connecting the reservation, coupon, and Razorpay payment flows. I also integrated payment webhooks so the application could receive payment updates from Razorpay."
+        }
+      ],
+      "description": "Private theaters needed one workflow for reservations, coupons, payments, and inventory, with duplicate reservations blocked. The project includes the theater admin portal at https://adminportal.cinemates.in/.",
+      "contribution": "I built the customer booking flow and theater admin, integrated Razorpay and payment webhooks, and added PostgreSQL booking checks. My work improved booking performance by approximately 35%.",
+      "features": [
+        "Customer booking for private theaters",
+        "Theater admin and inventory workflows",
+        "Coupons in the booking flow",
+        "Razorpay payments and webhook updates",
+        "PostgreSQL checks to prevent duplicate bookings"
+      ],
+      "problem": "Private theaters needed one workflow for reservations, coupons, payments, and inventory, with duplicate reservations blocked. The project includes the theater admin portal at https://adminportal.cinemates.in/.",
+      "role": "Software Engineer · Visys Cloud Technologies",
+      "outcome": {
+        "stats": [
+          {
+            "value": "~35%",
+            "label": "Booking performance improvement"
+          }
+        ],
+        "text": "Optimising the booking queries improved booking performance by approximately 35%, and the PostgreSQL checks inside the booking transaction prevent duplicate reservations for the same slot."
+      },
+      "challenges": [
+        {
+          "title": "Blocking duplicate reservations",
+          "detail": "I put the availability check inside the PostgreSQL booking transaction so the database could enforce availability when customers tried to reserve the same slot."
+        }
+      ]
     },
     {
       "id": "vshiftx",
       "title": "VShiftX",
       "category": "Workforce",
       "client": "Visys Cloud Technologies",
-      "year": "2024–Present",
       "link": "https://vshiftx.com/",
-      "image_url": "/projects/vshiftx.png",
+      "image_url": "/projects/vshiftx-home.jpg",
       "visible": true,
       "services": "React.js, Node.js, Express.js, PostgreSQL, REST APIs, Tailwind CSS, QR codes, geolocation",
       "summary": "Attendance and workforce operations for multi-branch teams: QR punch-in/out, GPS geofence, live photo, leave, payroll, and branch reporting.",
-      "description": "Multi-store and field teams needed attendance that could not be faked from another location, plus one admin view across branches. I built QR punch-in/out, GPS geofencing, and live-photo capture, with separate company and employee portals on shared attendance records. The same records feed leave, payroll, and PDF/Excel branch reporting."
+      "description": "Multi-store and field teams needed a way to verify where employees clocked in and a single view of attendance across branches.",
+      "engineering": [
+        {
+          "title": "Shared attendance records",
+          "detail": "I built separate company and employee portals around shared attendance records. Leave, payroll, and PDF and Excel branch reports draw from the same records."
+        }
+      ],
+      "contribution": "I built QR punch-in and punch-out, GPS geofencing, and live photo capture. I also built company and employee portals around the same attendance records.",
+      "features": [
+        "QR-based punch-in and punch-out",
+        "GPS geofence checks",
+        "Live photo capture during attendance",
+        "Company and employee portals for multiple branches",
+        "Leave and payroll workflows",
+        "Branch reporting exported to PDF and Excel"
+      ],
+      "stack": [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "PostgreSQL",
+        "Tailwind CSS"
+      ],
+      "problem": "Multi-store and field teams needed a way to verify where employees clocked in and a single view of attendance across branches.",
+      "role": "Software Engineer · Visys Cloud Technologies",
+      "challenges": [
+        {
+          "title": "Verifying where employees clocked in",
+          "detail": "I built QR punch-in and punch-out with GPS geofencing and live photo capture. These checks gave teams location and photo evidence alongside each attendance event."
+        }
+      ]
     },
     {
-      "id": "letterx",
-      "title": "Letter.io",
-      "category": "In-house",
-      "client": "Visys Cloud Technologies",
-      "year": "2024–Present",
-      "link": "https://letter.io/",
-      "image_url": "/projects/letterx.png",
-      "visible": true,
-      "services": "Admin, Website, Android, iOS, Razorpay, mobile apps",
-      "summary": "Letter.io platform—website, admin and user portals, Android and iOS apps, and Razorpay payments.",
-      "description": "Worked on the website, admin portal, user portal, Android application, iOS application, and Razorpay payment integration. Product site: https://letter.io/. Includes website, admin portal, user portal, Android and iOS mobile apps, and Razorpay payments.",
-      "has_mobile": true
-    },
-    {
-      "id": "anahta-ai",
+      "id": "anahata-ai",
       "title": "Anahata AI Platform",
-      "category": "Website",
-      "link": "https://anahta.ai/",
+      "category": "AI and Learning",
+      "link": "https://anahata.ai/",
+      "image_url": "/projects/anahata-ai-home.jpg",
       "visible": true,
-      "services": "AWS, TypeScript, AWS CDK, Amazon Bedrock, Amazon Cognito, DynamoDB, LangGraph",
+      "services": "AWS, TypeScript, AWS CDK, Amazon Bedrock, AgentCore, Strands SDK, Amazon Cognito, DynamoDB, RAG",
       "summary": "Enterprise AI and learning management platform with chat, retrieval-augmented generation, and agent orchestration.",
-      "description": "Contributed to chat, retrieval-augmented generation, and agent orchestration with Amazon Bedrock, LangGraph, and WebSocket streaming. Integrated multi-tenant authentication with Amazon Cognito and worked on REST APIs and AWS CDK deployments across environments."
+      "description": "I contributed to chat, retrieval-augmented generation, and agent orchestration for an enterprise AI and learning platform.",
+      "engineering": [
+        {
+          "title": "TypeScript agents on AWS",
+          "detail": "For KiTES, I deployed two TypeScript agents to Amazon Bedrock AgentCore with managed memory and connected them to the Anahata learning APIs."
+        }
+      ],
+      "contribution": "I deployed two TypeScript agents for KiTES on Amazon Bedrock AgentCore with managed memory, integrated them with the Anahata learning APIs, and worked on multi-tenant authentication and AWS deployments.",
+      "features": [
+        "Chat with WebSocket streaming",
+        "Retrieval-augmented generation",
+        "Two learning agents deployed on AgentCore",
+        "Managed agent memory",
+        "Multi-tenant authentication with Amazon Cognito"
+      ],
+      "problem": "An enterprise AI and learning platform needed chat, retrieval-augmented generation, and agent orchestration in one system, with access separated per tenant.",
+      "challenges": [
+        {
+          "title": "Streaming responses with tenant-safe access",
+          "detail": "I worked on WebSocket streaming so chat responses could reach the UI as they were generated. I integrated Amazon Cognito for multi-tenant authentication and contributed to AWS CDK deployments across environments."
+        }
+      ]
+    },
+    {
+      "id": "decorwithzest",
+      "title": "Decor with Zest",
+      "category": "Interiors",
+      "link": "https://decorwithzest.com/",
+      "image_url": "/projects/decorwithzest-home.jpg",
+      "visible": true,
+      "services": "Admin, Website",
+      "summary": "Complete decor and interiors site with table design and UI across admin and public pages.",
+      "description": "I worked on the decor and interiors site across the public website and its admin interface.",
+      "engineering": [
+        {
+          "title": "Database design and UI",
+          "detail": "I designed database tables for the project and built UI on both sides of the site, covering the public pages visitors see and the admin pages staff use."
+        }
+      ],
+      "contribution": "I designed the database tables and built UI for the public decor website and the admin interface.",
+      "features": [
+        "Public decor and interiors pages",
+        "Admin interface for staff",
+        "Database tables supporting the website and admin workflows"
+      ],
+      "stack": [
+        "Database tables",
+        "Public web UI",
+        "Admin web UI"
+      ],
+      "problem": "A decor and interiors business needed a complete website — public pages for visitors and an admin interface for staff — supported by database tables designed for both sides of the site."
+    },
+    {
+      "id": "ai4adwala",
+      "title": "AI4Adwala",
+      "category": "Onboarding",
+      "client": "Visys Cloud Technologies",
+      "link": "https://www.ai4adwala.com/",
+      "image_url": "/projects/ai4adwala-home.jpg",
+      "visible": true,
+      "services": "Website, Razorpay",
+      "summary": "Razorpay onboarding that emails login credentials after payment.",
+      "description": "AI4Adwala needed a paid onboarding flow for customers arriving through the marketing website.",
+      "contribution": "I integrated Razorpay and implemented credential provisioning and email delivery after payment.",
+      "features": [
+        "Website onboarding for new customers",
+        "Razorpay payment integration",
+        "Automated login credential provisioning",
+        "Credential delivery by email after payment"
+      ],
+      "stack": [
+        "Razorpay",
+        "Email integration"
+      ],
+      "problem": "AI4Adwala needed a paid onboarding flow for customers arriving through the marketing website.",
+      "role": "Software Engineer · Visys Cloud Technologies",
+      "outcome": {
+        "text": "After a successful Razorpay payment, login credentials are provisioned automatically and delivered to the customer by email, so onboarding completes end to end from the website."
+      }
+    },
+    {
+      "id": "ai4bazaar",
+      "title": "AI4Bazaar",
+      "category": "Marketplace",
+      "client": "Visys Cloud Technologies",
+      "link": null,
+      "image_url": "/projects/ai4bazaar.png",
+      "visible": true,
+      "services": "Admin, Website, website automation",
+      "summary": "Internal marketplace work covering website automation, lead management, and admin performance.",
+      "description": "AI4Bazaar is a marketplace project with an internal admin portal and website workflows.",
+      "contribution": "I optimized images in the admin portal, restructured its codebase, built website automation flows, and documented the admin for the team.",
+      "features": [
+        "Marketplace admin portal",
+        "Website automation for content and operations",
+        "Lead management workflows",
+        "Optimized images in the admin interface"
+      ],
+      "stack": [
+        "Web UI",
+        "Image optimization",
+        "Website automation"
+      ],
+      "problem": "AI4Bazaar is a marketplace project with an internal admin portal and website workflows, covering website automation, lead management, and admin performance.",
+      "role": "Software Engineer · Visys Cloud Technologies"
+    },
+    {
+      "id": "otix",
+      "title": "Otix Men’s Tailoring",
+      "category": "Order Management",
+      "link": null,
+      "image_url": "/projects/otix.png",
+      "visible": true,
+      "services": "Order management, role-based access control (RBAC)",
+      "summary": "A tailoring order-management application with permissions managed separately for each role.",
+      "description": "Otix Men’s Tailoring gives the tailor one place to manage orders. The application checks the permissions assigned to a user’s role before allowing an order-management action.",
+      "contribution": "I worked on the order-management workflow and configured access permissions per role.",
+      "features": [
+        "Centralized tailoring orders",
+        "Order management for the tailor",
+        "Role-based permissions for order-management actions"
+      ],
+      "problem": "Otix Men's Tailoring needed one place to manage orders, with the application checking the permissions assigned to a user's role before allowing an order-management action."
     }
   ],
   "github": "https://github.com/AithaSupriya",

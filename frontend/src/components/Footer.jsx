@@ -109,8 +109,9 @@ export default function Footer() {
                 <a
                   key={label}
                   href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(/^https?:\/\//i.test(href)
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
                   onClick={() => trackClick(`social-${label.toLowerCase()}`, href)}
                   className="text-white/25 hover:text-white/70 transition-colors duration-300"
                 >

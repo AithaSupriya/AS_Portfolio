@@ -1,445 +1,166 @@
-"use client";
-import { useEffect, useRef, useState, useCallback } from "react";
-import { useRouter, useSearchParams } from "@/hooks/navigation";
 import Link from "@/components/Link";
-import { motion, AnimatePresence } from "framer-motion";
-import dynamic from "@/utils/dynamic";
+import { useSearchParams } from "react-router-dom";
 import profile from "@/data/profile.json";
 
-const CircularGallery = dynamic(
-  () => import("@/components/CircularGallery/CircularGallery"),
-  { ssr: false, loading: () => <div className="w-full h-full bg-[#121212]" aria-hidden /> }
-);
+const projects = profile.works.filter((project) => project.visible !== false);
+const categories = [...new Set(projects.map((project) => project.category))];
+const featuredProject = projects.find((project) => project.id === "scan4discount");
 
-function mapProject(p) {
-  return {
-    id: p.id,
-    image: p.image_url,
-    text: p.title,
-    category: p.category || "Website",
-    description: p.summary || p.description,
-    tech: p.services,
-    link: p.link,
-  };
+function initials(title) {
+  return title
+    .replace(/[^a-zA-Z0-9 ]/g, "")
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("")
+    .toUpperCase();
 }
 
-
-
-function slugify(t) {
-  return t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-}
-function safeUrl(url) {
-  if (!url) return url;
-  return /^https?:\/\//i.test(url) ? url : `https://${url}`;
-}
-
-const NOISE_SVG = `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
-
-/* ─── Magnetic CTA ─── */
-function MagneticCTA({ href, children }) {
-  const ref = useRef(null);
+function ProjectVisual({ project, className = "" }) {
+  if (project.image_url) {
+    return (
+      <div className={`overflow-hidden bg-[#271912] ${className}`}>
+        <img
+          src={project.image_url}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover"
+        />
+      </div>
+    );
+  }
   return (
-    <a ref={ref} href={safeUrl(href)} target="_blank" rel="noopener noreferrer"
-      onMouseMove={(e) => {
-        const b = ref.current.getBoundingClientRect();
-        ref.current.style.transform = `translate(${(e.clientX - b.left - b.width / 2) * 0.25}px,${(e.clientY - b.top - b.height / 2) * 0.25}px)`;
-      }}
-      onMouseLeave={() => { ref.current.style.transform = "translate(0,0)"; }}
-      className="inline-flex items-center gap-3 px-7 py-3.5 bg-[#ff6b1a] text-black font-black rounded-xl text-[10px] uppercase tracking-[0.25em] hover:bg-[#ff8c42] will-change-transform"
-      style={{ transition: "transform 0.2s cubic-bezier(.23,1,.32,1), background-color 0.3s" }}
+    <div
+      aria-hidden="true"
+      className={`flex items-center justify-center bg-gradient-to-br from-[#321b10] via-[#1c100a] to-[#121212] ${className}`}
     >
-      {children}
-      <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
-        <path d="M3.5 9.5L9.5 3.5M9.5 3.5H5.5M9.5 3.5v4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      </svg>
-    </a>
+      <span className="text-5xl font-black tracking-tighter text-[#ff6b1a]/70">
+        {initials(project.title)}
+      </span>
+    </div>
   );
 }
 
-/* ─── Fullscreen Showcase ─── */
-function ProjectShowcase({ items, startIdx, onClose }) {
-  const [idx, setIdx] = useState(startIdx);
-  const [dir, setDir] = useState(1);
-  const locked = useRef(false);
-  const touchY = useRef(0);
-  const imgRef = useRef(null);
-  const router = useRouter();
-  const current = items[idx];
-
-  const unlockTimer = useRef(null);
-
-  const go = useCallback((next) => {
-    if (next < 0 || next >= items.length || locked.current || next === idx) return;
-    locked.current = true;
-    setDir(next > idx ? 1 : -1);
-    setIdx(next);
-    clearTimeout(unlockTimer.current);
-    unlockTimer.current = setTimeout(() => { locked.current = false; }, 700);
-  }, [items, idx]);
-
-  useEffect(() => {
-    const onWheel = (e) => { e.preventDefault(); if (!locked.current) { if (e.deltaY > 25) go(idx + 1); else if (e.deltaY < -25) go(idx - 1); } };
-    const onTS = (e) => { touchY.current = e.touches[0].clientY; };
-    const onTE = (e) => { const d = touchY.current - e.changedTouches[0].clientY; if (Math.abs(d) > 40) go(d > 0 ? idx + 1 : idx - 1); };
-    const onKey = (e) => {
-      if (e.key === "ArrowDown" || e.key === "j") go(idx + 1);
-      else if (e.key === "ArrowUp" || e.key === "k") go(idx - 1);
-      else if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("wheel", onWheel, { passive: false });
-    window.addEventListener("touchstart", onTS, { passive: true });
-    window.addEventListener("touchend", onTE, { passive: true });
-    window.addEventListener("keydown", onKey);
-    return () => {
-      clearTimeout(unlockTimer.current);
-      locked.current = false;
-      window.removeEventListener("wheel", onWheel);
-      window.removeEventListener("touchstart", onTS);
-      window.removeEventListener("touchend", onTE);
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [go, idx, onClose]);
-
-  const slideV = {
-    enter: (d) => ({ y: d > 0 ? "8%" : "-8%", opacity: 0 }),
-    center: { y: "0%", opacity: 1 },
-    exit: (d) => ({ y: d > 0 ? "-8%" : "8%", opacity: 0 }),
-  };
-  const imageV = { enter: { scale: 1.12, opacity: 0 }, center: { scale: 1.02, opacity: 1 }, exit: { scale: 0.95, opacity: 0 } };
-  const spring = { type: "tween", duration: 0.65, ease: [0.76, 0, 0.24, 1] };
-
-  if (!current) return null;
-
-  return (
-    <motion.div className="fixed inset-0 z-[100] bg-[#060606] overflow-hidden select-none"
-      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-
-      {/* Noise */}
-      <div className="pointer-events-none fixed inset-0 z-[110] opacity-[0.03] mix-blend-overlay"
-        style={{ backgroundImage: NOISE_SVG, backgroundRepeat: "repeat" }} />
-      {/* Vignette */}
-      <div className="pointer-events-none fixed inset-0 z-[105]"
-        style={{ background: "radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.45) 100%)" }} />
-
-      <AnimatePresence mode="wait" custom={dir}>
-        <motion.div key={idx} className="absolute inset-0 flex flex-col md:flex-row"
-          initial="enter" animate="center" exit="exit" custom={dir}>
-
-          {/* Image */}
-          <motion.div className="relative w-full md:w-[56%] h-[42vh] md:h-full shrink-0 overflow-hidden cursor-crosshair"
-            variants={imageV} transition={{ ...spring, duration: 0.75 }}
-            onMouseMove={(e) => {
-              if (!imgRef.current) return;
-              const r = imgRef.current.getBoundingClientRect();
-              imgRef.current.style.transform = `scale(1.06) translate(${((e.clientX - r.left) / r.width - 0.5) * 12}px,${((e.clientY - r.top) / r.height - 0.5) * 8}px)`;
-            }}
-            onMouseLeave={() => { if (imgRef.current) imgRef.current.style.transform = "scale(1.02) translate(0,0)"; }}
-          >
-            {current.image ? (
-              (current.image.includes('.mp4') || current.image.includes('.webm') || current.image.includes('.mov')) ? (
-                <video ref={imgRef} src={current.image} className="w-full h-full object-cover will-change-transform" style={{ transform: "scale(1.02)", transition: "transform 0.4s cubic-bezier(.23,1,.32,1)" }} muted loop playsInline autoPlay />
-              ) : (
-                <img ref={imgRef} src={current.image} alt={current.text} className="w-full h-full object-cover will-change-transform" style={{ transform: "scale(1.02)", transition: "transform 0.4s cubic-bezier(.23,1,.32,1)" }} />
-              )
-            ) : (
-              <div className="w-full h-full bg-white/[0.03]" />
-            )}
-            <div className="absolute inset-0 hidden md:block" style={{ background: "linear-gradient(90deg, transparent 55%, #060606 100%)" }} />
-            <div className="absolute inset-0 md:hidden" style={{ background: "linear-gradient(180deg, transparent 40%, #060606 100%)" }} />
-          </motion.div>
-
-          {/* Details */}
-          <motion.div className="flex-1 flex flex-col justify-center px-8 md:px-16 py-6 md:py-0 relative z-10"
-            variants={slideV} custom={dir} transition={spring}>
-
-            <motion.div className="flex items-center gap-3 mb-8"
-              initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }}>
-              <span className="text-[#ff6b1a] font-mono text-xs font-black tracking-[0.3em]">{String(idx + 1).padStart(2, "0")}</span>
-              <div className="w-10 h-px bg-white/10" />
-              <span className="text-white/20 font-mono text-xs tracking-[0.3em]">{String(items.length).padStart(2, "0")}</span>
-            </motion.div>
-
-            <motion.span className="inline-block self-start px-3.5 py-1 rounded-full text-[8px] font-black uppercase tracking-[0.4em] mb-5 border"
-              style={{ background: "rgba(255,107,26,0.08)", borderColor: "rgba(255,107,26,0.15)", color: "#ff6b1a" }}
-              initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}>
-              {current.category}
-            </motion.span>
-
-            <motion.h1 className="font-black text-white leading-[0.95] tracking-[-0.04em] mb-5"
-              style={{ fontSize: "clamp(2rem, 4.5vw, 4.2rem)" }}
-              initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.6, ease: [0.76, 0, 0.24, 1] }}>
-              {current.text}
-            </motion.h1>
-
-            {current.description && (
-              <motion.p className="text-[13px] text-white/35 font-light leading-[1.8] mb-8 max-w-sm"
-                initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}>
-                {current.description}
-              </motion.p>
-            )}
-
-            {current.tech && (
-              <motion.div className="flex flex-wrap gap-1.5 mb-8"
-                initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55 }}>
-                {current.tech.split("·").map((t, i) => (
-                  <span key={i} className="px-3 py-1.5 bg-white/[0.03] border border-white/[0.06] rounded-lg text-[9px] text-white/30 tracking-[0.15em] uppercase">
-                    {t.trim()}
-                  </span>
-                ))}
-              </motion.div>
-            )}
-
-            <motion.div className="flex flex-wrap items-center gap-3" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}>
-              {current.id && (
-                <button
-                  onClick={() => { onClose(); router.push(`/project/${current.id}`); }}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 border border-white/15 text-white/60 hover:text-white hover:border-white/40 rounded-full text-[9px] uppercase tracking-[0.3em] font-bold transition-all duration-200"
-                >
-                  Full Details
-                  <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 8L8 2M8 2H4M8 2v4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/></svg>
-                </button>
-              )}
-              {current.link && <MagneticCTA href={current.link}>View Live</MagneticCTA>}
-            </motion.div>
-
-            <motion.p className="mt-auto pt-6 text-[8px] text-white/10 tracking-[0.5em] uppercase"
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }}>
-              {current.category} Collection · {items.length} works
-            </motion.p>
-          </motion.div>
-        </motion.div>
-      </AnimatePresence>
-
-      {/* Side dots */}
-      <div className="fixed right-5 md:right-8 top-1/2 -translate-y-1/2 z-[120] flex flex-col items-center gap-3">
-        <button onClick={() => go(idx - 1)} disabled={idx === 0}
-          className={`p-2 rounded-full border backdrop-blur-sm transition-all duration-300 ${idx === 0 ? "border-white/[0.04] text-white/[0.08] cursor-default" : "border-white/10 text-white/30 hover:text-white hover:bg-white/5"}`}>
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 7.5l3.5-3.5 3.5 3.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        </button>
-        <div className="flex flex-col gap-[6px] py-2">
-          {items.map((_, i) => (
-            <button key={i} onClick={() => go(i)} title={items[i]?.text} className="flex items-center justify-center">
-              <motion.div className="rounded-full"
-                animate={{ width: i === idx ? 6 : 4, height: i === idx ? 18 : 4, backgroundColor: i === idx ? "#ff6b1a" : "rgba(255,255,255,0.12)" }}
-                transition={{ duration: 0.35, ease: [0.76, 0, 0.24, 1] }} />
-            </button>
-          ))}
-        </div>
-        <button onClick={() => go(idx + 1)} disabled={idx === items.length - 1}
-          className={`p-2 rounded-full border backdrop-blur-sm transition-all duration-300 ${idx === items.length - 1 ? "border-white/[0.04] text-white/[0.08] cursor-default" : "border-white/10 text-white/30 hover:text-white hover:bg-white/5"}`}>
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        </button>
-      </div>
-
-      {/* Close */}
-      <button onClick={onClose}
-        className="fixed top-6 left-6 md:left-auto md:right-20 z-[120] flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 text-white/30 hover:text-white hover:bg-white/5 text-[9px] tracking-[0.4em] uppercase transition-all backdrop-blur-sm">
-        <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-          <path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-        </svg>
-        Close
-      </button>
-
-      <div className="fixed bottom-5 right-24 z-[120] hidden md:flex items-center gap-3">
-        <span className="text-[7px] text-white/10 tracking-[0.4em] uppercase">↑↓ Navigate</span>
-        <div className="w-px h-2.5 bg-white/[0.06]" />
-        <span className="text-[7px] text-white/10 tracking-[0.4em] uppercase">ESC Close</span>
-      </div>
-    </motion.div>
-  );
-}
-
-/* ═══════════════════════════════════════════════
-   MAIN PROJECTS PAGE — CircularGallery + Showcase
-   ═══════════════════════════════════════════════ */
-const ALL_PROJECTS = profile.works.filter((w) => w.visible !== false).map(mapProject);
-
-function filterByCategory(list, category) {
-  if (category === "ALL") return list;
-  return list.filter(
-    (p) => (p.category || "").toLowerCase() === category.toLowerCase()
-  );
+function techList(project) {
+  return (project.stack ?? project.services.split(",").map((item) => item.trim())).slice(0, 5);
 }
 
 export default function ProjectsPage() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const catParam = searchParams.get("cat");
-  const [activeCategory, setActiveCategory] = useState(catParam || "ALL");
-  const [spinRequest, setSpinRequest] = useState({ index: 0, timestamp: 0 });
+  const [params, setParams] = useSearchParams();
+  const requested = params.get("cat")?.toLowerCase();
+  const category = categories.find((item) => item.toLowerCase() === requested);
+  const visible = category ? projects.filter((project) => project.category === category) : projects;
+  const showFeatured = featuredProject && visible.some((project) => project.id === featuredProject.id);
+  const gridProjects = showFeatured
+    ? visible.filter((project) => project.id !== featuredProject.id)
+    : visible;
 
-  const allFull = ALL_PROJECTS;
-  const filteredFull = filterByCategory(allFull, activeCategory);
-  const items = filteredFull.map((p) => ({ image: p.image, text: p.text }));
-
-  useEffect(() => {
-    setSpinRequest({ index: 0, timestamp: Date.now() });
-  }, [activeCategory]);
-
-  const handleCategoryClick = (cat) => {
-    setActiveCategory(cat);
-  };
-
-  const handleItemClick = useCallback((idx) => {
-    const pool = filteredFull.length ? filteredFull : allFull;
-    if (!pool[idx]) return;
-    const item = pool[idx];
-    if (item.id) {
-      router.push(`/project/${item.id}`);
-    }
-  }, [filteredFull, allFull, router]);
-
-  const categories = ["ALL", ...Array.from(new Set(allFull.map((project) => project.category).filter(Boolean)))];
-
-  const projectList = filteredFull.map((project) => (
-    <li key={project.id} className="border-b border-white/10 py-6">
-      <Link href={`/project/${project.id}`} className="block active:opacity-80">
-        <p className="text-[10px] tracking-[0.35em] uppercase text-white/45">{project.category}</p>
-        <h2 className="mt-1.5 text-xl font-black tracking-tight text-white leading-snug">{project.text}</h2>
-        {project.link && (
-          <p className="mt-2 font-mono text-xs text-[#ff6b1a]/90 break-all">{project.link}</p>
-        )}
-      </Link>
-    </li>
-  ));
+  function selectCategory(option) {
+    const next = new URLSearchParams(params);
+    if (option) next.set("cat", option);
+    else next.delete("cat");
+    setParams(next, { preventScrollReset: true });
+  }
 
   return (
-    <>
-      {/* Mobile: simple list (no WebGL gallery) */}
-      <section className="md:hidden relative w-full min-h-dvh bg-[#121212] px-5 pt-24 pb-16">
-        <p className="text-[9px] text-[#ff6b1a] tracking-[0.4em] uppercase font-medium mb-1">Selected</p>
-        <h1 className="text-white font-black tracking-tighter text-3xl leading-none mb-6">Work.</h1>
-        <div className="flex flex-wrap gap-2 mb-8">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => handleCategoryClick(cat)}
-              className={`px-3 py-1.5 rounded-full text-[9px] uppercase tracking-wider font-bold border transition-colors ${
-                activeCategory === cat
-                  ? "border-[#ff6b1a]/50 bg-[#ff6b1a]/15 text-[#ff6b1a]"
-                  : "border-white/15 text-white/45"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-        <ul>{projectList}</ul>
-      </section>
-
-      <section className="relative w-full overflow-hidden hidden md:block" style={{ height: "100svh" }}>
-        {/* Gallery */}
-        <div className="absolute inset-0">
-          {items.length > 0 ? (
-            <CircularGallery
-              key={activeCategory}
-              items={items}
-              bend={3}
-              textColor="gradient"
-              borderRadius={0.05}
-              font="600 28px system-ui, Segoe UI, sans-serif"
-              scrollSpeed={2}
-              scrollEase={0.05}
-              onItemClick={handleItemClick}
-              activeIndex={0}
-              spinTimestamp={spinRequest.timestamp}
-            />
-          ) : (
-            <div className="flex items-center justify-center w-full h-full text-white/30 text-xs tracking-[0.3em] uppercase">
-              No projects found in this category.
-            </div>
-          )}
-        </div>
-
-        {/* Top fade */}
-        <div className="absolute inset-x-0 top-0 h-80 bg-gradient-to-b from-[#121212] via-[#121212]/70 to-transparent pointer-events-none z-10" />
-
-        {/* Heading — desktop only */}
-        <div className="hidden md:block absolute top-0 left-0 px-6 md:px-20 pt-24 md:pt-28 pointer-events-none z-20">
-          <p className="font-sans text-[10px] text-[#ff6b1a] tracking-[0.5em] uppercase mb-2 md:mb-3 font-medium">
-            Selected
-          </p>
-          <h1
-            className="font-sans font-black tracking-tighter text-white leading-none"
-            style={{ fontSize: "clamp(2rem, 8vw, 8rem)" }}
+    <section className="mx-auto max-w-7xl px-6 pt-28 pb-20 md:px-12 md:pt-36">
+      <h1 className="text-5xl font-black tracking-tight text-white sm:text-7xl">Projects</h1>
+      <div className="my-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+        {[null, ...categories].map((option) => (
+          <button
+            key={option ?? "all"}
+            type="button"
+            aria-pressed={(category ?? null) === option}
+            onClick={() => selectCategory(option)}
+            className="rounded-full border border-white/20 px-4 py-2 text-sm text-white/80 transition-colors duration-300 hover:border-[#ff6b1a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b1a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#121212] aria-pressed:border-[#ff6b1a] aria-pressed:bg-[#ff6b1a] aria-pressed:text-black"
           >
-            Work.
-          </h1>
-        </div>
+            {option ?? "All"}
+          </button>
+        ))}
+      </div>
 
-        {/* Mobile: section title in top nav area */}
-        <div className="md:hidden absolute top-0 left-0 right-0 px-6 pt-20 pointer-events-none z-20 flex items-center justify-between">
-          <div>
-            <p className="text-[9px] text-[#ff6b1a] tracking-[0.4em] uppercase font-medium">Selected</p>
-            <p className="text-white font-black tracking-tighter text-2xl leading-none">
-              {activeCategory === "ALL" ? "Work." : activeCategory.charAt(0) + activeCategory.slice(1).toLowerCase()}
-            </p>
-          </div>
-        </div>
-
-        {/* Filters — desktop: top right | mobile: bottom bar */}
-        <div className="hidden md:flex absolute top-[8.5rem] right-20 z-30 gap-6 items-center pointer-events-auto">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => handleCategoryClick(cat)}
-              className={`text-[11px] uppercase tracking-[0.2em] font-bold transition-all duration-300 relative ${activeCategory === cat ? "text-[#ff6b1a]" : "text-white/40 hover:text-white"}`}
-            >
-              {cat}
-              {activeCategory === cat && (
-                <motion.div layoutId="activeFilter" className="absolute -bottom-2 left-0 right-0 h-0.5 bg-[#ff6b1a]" />
-              )}
-            </button>
-          ))}
-        </div>
-
-        {/* Mobile filters — bottom */}
-        <div className="md:hidden absolute bottom-[6vh] left-0 right-0 z-30 flex justify-center gap-4 px-4 pointer-events-auto">
-          <div className="flex items-center gap-3 bg-black/60 backdrop-blur-md border border-white/10 rounded-full px-5 py-2.5">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => handleCategoryClick(cat)}
-                className={`text-[9px] uppercase tracking-[0.15em] font-bold transition-all duration-200 relative ${
-                  activeCategory === cat ? "text-[#ff6b1a]" : "text-white/35 hover:text-white"
-                }`}
-              >
-                {cat}
-                {activeCategory === cat && (
-                  <motion.div layoutId="activeFilterMobile" className="absolute -bottom-1.5 left-0 right-0 h-[1.5px] bg-[#ff6b1a]" />
+      {showFeatured && (
+        <article className="mb-6 overflow-hidden rounded-3xl border border-[#ff8c42]/25 bg-[#191614] shadow-[0_16px_48px_rgba(0,0,0,0.45)]">
+          <div className="grid md:grid-cols-2">
+            <ProjectVisual project={featuredProject} className="aspect-[16/10] md:aspect-auto md:h-full md:min-h-[22rem]" />
+            <div className="flex flex-col p-7 md:p-10">
+              <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-[#ff8c42]">
+                Featured Project
+              </p>
+              <p className="mt-4 text-sm text-[#ff8c42]">{featuredProject.category}</p>
+              <h2 className="mt-2 text-4xl font-black tracking-tight text-white md:text-5xl">
+                {featuredProject.title}
+              </h2>
+              <p className="mt-4 flex-1 text-base leading-relaxed text-white/80">
+                {featuredProject.summary}
+              </p>
+              <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
+                <div>
+                  <dt className="text-xs text-white/60">RESTful APIs</dt>
+                  <dd className="text-2xl font-black text-[#ff9854]">200+</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-white/60">Loyalty &amp; discount APIs</dt>
+                  <dd className="text-2xl font-black text-[#ff9854]">33</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-white/60">Business modules</dt>
+                  <dd className="text-2xl font-black text-[#ff9854]">10</dd>
+                </div>
+              </dl>
+              <ul aria-label="Tech stack" className="mt-6 flex flex-wrap gap-1.5">
+                {techList(featuredProject).map((item) => (
+                  <li key={item} className="rounded-full border border-[#ff9854]/25 bg-[#ff9854]/5 px-2.5 py-1 text-[11px] font-semibold text-white/90">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold">
+                <Link href={`/project/${featuredProject.id}`} aria-label={`Read the ${featuredProject.title} case study`} className="rounded-full bg-[#ff6b1a] px-6 py-3 text-xs font-bold uppercase tracking-widest text-black transition-colors hover:bg-[#ff8c42] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b1a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#191614]">
+                  Read case study
+                </Link>
+                {featuredProject.link && (
+                  <a href={featuredProject.link} target="_blank" rel="noopener noreferrer" aria-label={`Visit the ${featuredProject.title} public site`} className="text-[#ff8c42] hover:underline">
+                    Visit public site <span aria-hidden="true">↗</span>
+                  </a>
                 )}
-              </button>
-            ))}
+              </div>
+            </div>
           </div>
-        </div>
+        </article>
+      )}
 
-        {/* Simple Drag / Swipe Indicator — desktop only */}
-        <div className="absolute bottom-[3vh] left-1/2 -translate-x-1/2 pointer-events-none z-20 hidden md:flex items-center gap-4 opacity-100">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" className="opacity-70">
-            <path d="M19 12H5M5 12L12 19M5 12L12 5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-
-          <div className="w-14 h-6 rounded-full border border-white/50 flex items-center justify-center relative bg-black/40 backdrop-blur-md">
-            <motion.div
-              animate={{ x: [-8, 8, -8] }}
-              transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-              className="w-1.5 h-1.5 bg-[#ff6b1a] rounded-full"
-            />
-          </div>
-
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" className="opacity-70">
-            <path d="M5 12H19M19 12L12 19M19 12L12 5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </div>
-      </section>
-
-      <section className="relative z-10 bg-[#121212] px-6 md:px-20 py-24 hidden md:block">
-        <ul className="max-w-4xl">{projectList}</ul>
-      </section>
-
-
-    </>
+      <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        {gridProjects.map((project) => (
+          <li key={project.id} className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#191919] transition-colors duration-300 hover:border-[#ff8c42]/55 focus-within:border-[#ff8c42]/55">
+            <ProjectVisual project={project} className="aspect-[16/9]" />
+            <div className="flex flex-1 flex-col p-6">
+              <p className="text-sm text-[#ff8c42]">{project.category}</p>
+              <h2 className="mt-2 text-2xl font-bold text-white">{project.title}</h2>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-white/75">{project.summary}</p>
+              <ul aria-label="Tech stack" className="mt-4 flex flex-wrap gap-1.5">
+                {techList(project).map((item) => (
+                  <li key={item} className="rounded-full border border-white/15 px-2.5 py-1 text-[11px] font-semibold text-white/85">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-semibold">
+                <Link href={`/project/${project.id}`} aria-label={`Read the ${project.title} case study`} className="text-white underline underline-offset-4 hover:text-[#ff8c42]">
+                  Read case study
+                </Link>
+                {project.link && (
+                  <a href={project.link} target="_blank" rel="noopener noreferrer" aria-label={`Visit the ${project.title} public site`} className="text-[#ff8c42] hover:underline">
+                    Visit public site <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

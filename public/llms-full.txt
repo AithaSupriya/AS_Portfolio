@@ -4,36 +4,37 @@
 
 ## Projects
 
-### Cinemates — https://cinemates.in/
-Private theater booking with Razorpay payments, webhooks, coupons, and PostgreSQL checks that block duplicate bookings. Includes the client admin portal (https://adminportal.cinemates.in/).
-
-### Decor with Zest — https://decorwithzest.com/
-Complete decor and interiors site with table design and UI across admin and public pages.
-
 ### scan4discount — https://scan4discount.com/
-Public website, admin portal, and Android mobile app—structured QA, blog and FAQ components, admin fixes, and India/US feature work including customer inventory flows.
+Multi-tenant discount and loyalty platform with 200+ RESTful APIs across 10 business modules, a PostgreSQL schema per tenant, and Razorpay subscriptions.
+I built 200+ APIs for scan4discount, including 33 loyalty APIs. I worked on the PostgreSQL schema-per-tenant setup with JWT and role-based access, and integrated Razorpay subscriptions across 3 billing cycles and 6 webhook events.
 
-### Ai4Adwala — https://www.ai4adwala.com/
-Razorpay onboarding that emails login credentials after payment on the marketing-team website.
-
-### Ai4bazaar — In-house (no public marketing URL on the project sheet)
-Admin portal and website with OpenAI API integration for website automation, lead strategy, admin image optimization, and codebase restructuring.
-
-### Krushi Group of Schools — https://krushigroupofschools.com/
-Dynamic school site pages including home, topper results, blogs, and the academic calendar.
+### Cinemates — https://cinemates.in/
+Private theater booking with Razorpay payments and PostgreSQL booking checks. Improved booking performance by approximately 35%.
+I built the customer booking flow and theater admin, integrated Razorpay and payment webhooks, and added PostgreSQL booking checks. My work improved booking performance by approximately 35%.
 
 ### VShiftX — https://vshiftx.com/
 Attendance and workforce operations for multi-branch teams: QR punch-in/out, GPS geofence, live photo, leave, payroll, and branch reporting.
+I built QR punch-in and punch-out, GPS geofencing, and live photo capture. I also built company and employee portals around the same attendance records.
 
-### Letter.io — https://letter.io/
-Website, admin portal, user portal, Android and iOS mobile apps, and Razorpay payment integration.
+### Anahata AI Platform — https://anahata.ai/
+Enterprise AI and learning management platform with chat, retrieval-augmented generation, and agent orchestration.
+I deployed two TypeScript agents for KiTES on Amazon Bedrock AgentCore with managed memory, integrated them with the Anahata learning APIs, and worked on multi-tenant authentication and AWS deployments.
 
-## Skills
+### Decor with Zest — https://decorwithzest.com/
+Complete decor and interiors site with table design and UI across admin and public pages.
+I designed the database tables and built UI for the public decor website and the admin interface.
 
-JavaScript, TypeScript, SQL, HTML5, CSS3, React.js, Tailwind CSS, Node.js, Express.js, PostgreSQL, REST APIs, Postman, OpenAI API, website automation, AWS S3, Razorpay, payment webhooks, multi-tenant auth, role-based access, QR and GPS attendance.
+### AI4Adwala — https://www.ai4adwala.com/
+Razorpay onboarding that emails login credentials after payment.
+I integrated Razorpay and implemented credential provisioning and email delivery after payment.
 
-### Anahata AI Platform — https://anahta.ai/
-Enterprise AI and learning management with chat, retrieval-augmented generation, and agent orchestration.
+### AI4Bazaar
+Internal marketplace work covering website automation, lead management, and admin performance.
+I optimized images in the admin portal, restructured its codebase, built website automation flows, and documented the admin for the team.
+
+### Otix Men’s Tailoring
+A tailoring order-management application with permissions managed separately for each role.
+I worked on the order-management workflow and configured access permissions per role.
 
 ## Contact
 

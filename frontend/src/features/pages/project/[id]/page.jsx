@@ -1,8 +1,6 @@
 "use client";
-import { useEffect, useMemo } from "react";
 import { useParams } from "@/hooks/navigation";
 import Link from "@/components/Link";
-import gsap from "gsap";
 import PageShell from "@/components/PageShell";
 import profile from "@/data/profile.json";
 
@@ -13,39 +11,11 @@ function safeUrl(url) {
 
 export default function ProjectPage() {
   const { id } = useParams();
-  const project = useMemo(
-    () => profile.works.find((work) => work.id === id) ?? null,
-    [id]
-  );
+  const project = profile.works.find((work) => work.id === id);
   const notFound = !project;
 
-  useEffect(() => {
-    if (!project) return;
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-
-    // fromTo + cleanup so client navigations never leave opacity stuck near 0
-    // (that looked like unreadable “dark text on dark” / faint UI)
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".proj-hero-text",
-        { y: 24, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.4, ease: "power3.out", clearProps: "transform" }
-      );
-      gsap.fromTo(
-        ".proj-body",
-        { y: 16, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.35, ease: "power3.out", delay: 0.05, clearProps: "transform" }
-      );
-    });
-
-    return () => {
-      ctx.revert();
-      gsap.set([".proj-hero-text", ".proj-body"], { clearProps: "opacity,transform" });
-    };
-  }, [project]);
-
   // Parse tech/services into array safely
-  const servicesData = project?.services || project?.tech;
+  const servicesData = project?.stack ?? project?.services ?? project?.tech;
   let services = [];
   if (Array.isArray(servicesData)) {
     services = servicesData;
@@ -83,7 +53,7 @@ export default function ProjectPage() {
         {project && (
           <>
             {/* ── HERO ── */}
-            <div className="relative w-full h-[60vh] md:h-[70vh] overflow-hidden">
+            <div className="relative w-full min-h-[26rem] md:min-h-[32rem] flex items-end overflow-hidden">
               {project.image_url || project.mobile_image_url ? (
                 (project.image_url?.includes('.mp4') || project.image_url?.includes('.webm') || project.image_url?.includes('.mov')) ? (
                   <video src={project.image_url} className="absolute inset-0 w-full h-full object-cover" muted loop playsInline autoPlay />
@@ -100,13 +70,15 @@ export default function ProjectPage() {
               ) : (
                 <div className="absolute inset-0 bg-gradient-to-br from-[#1a1a1a] to-[#121212]" />
               )}
-              {/* Dark overlay */}
-              <div className="absolute inset-0 bg-black/55" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-transparent to-transparent" />
+              {/* Dark overlay — stronger toward the bottom-left so the title
+                  and summary stay readable over bright site screenshots */}
+              <div className="absolute inset-0 bg-black/45" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/45 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-transparent" />
 
               {/* Hero text */}
-              <div className="absolute bottom-0 left-0 right-0 px-6 md:px-16 pb-10 md:pb-14">
-                <div className="proj-hero-text opacity-100">
+              <div className="relative w-full px-6 md:px-16 pt-28 pb-10 md:pb-14">
+                <div className="proj-hero-text opacity-100 [text-shadow:0_2px_24px_rgba(0,0,0,0.6)]">
                   {project.category && (
                     <span className="inline-block text-[10px] text-[#ff6b1a] tracking-[0.5em] uppercase font-medium mb-3 border border-[#ff6b1a]/30 px-3 py-1 rounded-full">
                       {project.category}
@@ -118,8 +90,13 @@ export default function ProjectPage() {
                   >
                     {project.title}
                   </h1>
+                  {project.summary && (
+                    <p className="mt-5 max-w-2xl text-white/85 text-base md:text-lg font-light leading-relaxed">
+                      {project.summary}
+                    </p>
+                  )}
                   {(project.client || project.year) && (
-                    <div className="flex items-center gap-6 mt-4 text-white/70 text-sm">
+                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-4 text-white/70 text-sm">
                       {project.client && (
                         <span className="flex items-center gap-2">
                           <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="5" r="2.5" stroke="currentColor" strokeWidth="1.2"/><path d="M2.5 12c0-2.485 2.015-4.5 4.5-4.5s4.5 2.015 4.5 4.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>
@@ -135,6 +112,17 @@ export default function ProjectPage() {
                     </div>
                   )}
                 </div>
+                {project.link && (
+                  <a
+                    href={safeUrl(project.link)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative mt-5 inline-flex items-center gap-2 rounded-xl bg-[#ff6b1a] px-5 py-3 text-xs font-bold text-black transition-colors hover:bg-[#ff8c42] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/60"
+                  >
+                    Visit public site
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                )}
               </div>
             </div>
 
@@ -142,15 +130,94 @@ export default function ProjectPage() {
             <div className="proj-body opacity-100 px-6 md:px-16 py-16 md:py-20 max-w-7xl mx-auto text-white">
               <div className="grid md:grid-cols-[1fr_280px] gap-12 md:gap-20">
 
-                {/* LEFT — description + gallery */}
+                {/* LEFT — case study + gallery */}
                 <div>
-                  {project.description && (
+                  {project.problem && (
+                    <section className="mb-12 rounded-2xl border border-[#ff6b1a]/25 bg-[#ff6b1a]/[0.04] p-6 md:p-8" aria-labelledby="problem-heading">
+                      <p className="text-[10px] text-[#ff6b1a] tracking-[0.5em] uppercase font-medium mb-3">Case Study</p>
+                      <h2 id="problem-heading" className="font-black text-xl text-white mb-4 tracking-tight">The Problem</h2>
+                      <p className="text-white/85 text-base md:text-lg font-light leading-relaxed">
+                        {project.problem}
+                      </p>
+                    </section>
+                  )}
+
+                  {project.description && project.description.trim() !== project.problem?.trim() && (
                     <>
-                      <h2 className="font-black text-xl text-white mb-5 tracking-tight">The Challenge</h2>
+                      <h2 className="font-black text-xl text-white mb-5 tracking-tight">Project Overview</h2>
                       <p className="text-white/80 text-base md:text-lg font-light leading-relaxed mb-12">
                         {project.description}
                       </p>
                     </>
+                  )}
+
+                  {project.contribution && (
+                    <section className="mb-10">
+                      <h2 className="font-black text-xl mb-3">What I Built</h2>
+                      <p className="leading-relaxed text-white/80">{project.contribution}</p>
+                    </section>
+                  )}
+
+                  {project.features?.length > 0 && (
+                    <section className="mb-10">
+                      <h2 className="font-black text-xl mb-3">Key Features</h2>
+                      <ul className="list-disc space-y-2 pl-5 leading-relaxed text-white/80 marker:text-[#ff6b1a]">
+                        {project.features.map((feature) => <li key={feature}>{feature}</li>)}
+                      </ul>
+                    </section>
+                  )}
+
+                  {project.challenges?.length > 0 && (
+                    <section className="mb-12" aria-labelledby="challenges-heading">
+                      <h2 id="challenges-heading" className="font-black text-xl text-white mb-5 tracking-tight">
+                        Challenges &amp; How I Solved Them
+                      </h2>
+                      <ul className="grid gap-3">
+                        {project.challenges.map(({ title, detail }) => (
+                          <li key={title} className="rounded-2xl border border-[#ff6b1a]/25 bg-[#ff6b1a]/[0.04] p-5 md:p-6">
+                            <h3 className="font-bold text-[#ff8c42]">{title}</h3>
+                            <p className="mt-2 text-sm md:text-base leading-relaxed text-white/80">{detail}</p>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
+
+                  {project.engineering?.length > 0 && (
+                    <section className="mb-12" aria-labelledby="engineering-heading">
+                      <h2 id="engineering-heading" className="font-black text-xl text-white mb-5 tracking-tight">
+                        Engineering Decisions
+                      </h2>
+                      <ul className="grid gap-3">
+                        {project.engineering.map(({ title, detail }) => (
+                          <li key={title} className="rounded-2xl border border-white/10 bg-white/5 p-5 md:p-6">
+                            <h3 className="font-bold text-white">{title}</h3>
+                            <p className="mt-2 text-sm md:text-base leading-relaxed text-white/80">{detail}</p>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
+
+                  {project.outcome && (
+                    <section className="mb-12" aria-labelledby="outcome-heading">
+                      <h2 id="outcome-heading" className="font-black text-xl text-white mb-5 tracking-tight">
+                        Outcome &amp; Results
+                      </h2>
+                      {project.outcome.stats?.length > 0 && (
+                        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+                          {project.outcome.stats.map(({ value, label }) => (
+                            <div key={label} className="rounded-2xl border border-white/10 bg-white/5 p-5">
+                              <dd className="font-black text-2xl md:text-3xl text-[#ff6b1a] tracking-tight">{value}</dd>
+                              <dt className="mt-1 text-[11px] uppercase tracking-[0.2em] text-white/60">{label}</dt>
+                            </div>
+                          ))}
+                        </dl>
+                      )}
+                      {project.outcome.text && (
+                        <p className="leading-relaxed text-white/80">{project.outcome.text}</p>
+                      )}
+                    </section>
                   )}
 
                   {project.review && (
@@ -207,12 +274,19 @@ export default function ProjectPage() {
                 {/* RIGHT — project details sidebar */}
                 <div className="md:pt-1">
                   <div className="bg-[#1a1a1a] border border-white/10 rounded-2xl p-6 md:sticky md:top-28 flex flex-col gap-6">
-                    <h3 className="font-bold text-white text-base tracking-tight">Project Details</h3>
+                    <h2 className="font-bold text-white text-base tracking-tight">Project Details</h2>
 
                     {project.client && (
                       <div>
-                        <p className="text-[9px] text-white/50 tracking-[0.4em] uppercase mb-1.5">Client</p>
+                        <p className="text-[9px] text-white/50 tracking-[0.4em] uppercase mb-1.5">Organization</p>
                         <p className="text-white text-sm font-medium">{project.client}</p>
+                      </div>
+                    )}
+
+                    {project.role && (
+                      <div>
+                        <p className="text-[9px] text-white/50 tracking-[0.4em] uppercase mb-1.5">My Role</p>
+                        <p className="text-white text-sm font-medium">{project.role}</p>
                       </div>
                     )}
 
@@ -232,11 +306,10 @@ export default function ProjectPage() {
 
                     {services.length > 0 && (
                       <div>
-                        <p className="text-[9px] text-white/50 tracking-[0.4em] uppercase mb-2">Services</p>
-                        <ul className="flex flex-col gap-1.5">
+                        <p className="text-[9px] text-white/50 tracking-[0.4em] uppercase mb-2">Tech Stack</p>
+                        <ul className="flex flex-wrap gap-2">
                           {services.map((s) => (
-                            <li key={s} className="flex items-center gap-2 text-white/80 text-sm">
-                              <span className="w-1 h-1 rounded-full bg-[#ff6b1a] shrink-0" />
+                            <li key={s} className="rounded-full border border-white/15 px-3 py-1 text-white/85 text-sm">
                               {s}
                             </li>
                           ))}
@@ -244,28 +317,6 @@ export default function ProjectPage() {
                       </div>
                     )}
 
-                    {project.link && (
-                      <div>
-                        <p className="text-[9px] text-white/50 tracking-[0.4em] uppercase mb-1.5">Live URL</p>
-                        <a href={safeUrl(project.link)} target="_blank" rel="noopener noreferrer" className="text-[#ff6b1a] text-sm break-all">
-                          {project.link}
-                        </a>
-                      </div>
-                    )}
-
-                    {project.link && (
-                      <a
-                        href={safeUrl(project.link)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-2 w-full flex items-center justify-center gap-2 bg-[#ff6b1a] text-black font-bold py-3 rounded-xl text-[11px] uppercase tracking-widest hover:bg-[#ff8c42] transition-colors duration-300"
-                      >
-                        View Live
-                        <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-                          <path d="M2 8L8 2M8 2H4M8 2v4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
-                        </svg>
-                      </a>
-                    )}
                   </div>
                 </div>
 
@@ -283,8 +334,8 @@ export default function ProjectPage() {
                 React.js, Node.js, PostgreSQL, payments, and production support.
               </p>
               <Link
-                href="/#contact-section"
-                className="inline-flex items-center gap-3 bg-[#ff6b1a] text-black font-black px-8 py-4 rounded-full text-[11px] uppercase tracking-[0.25em] hover:bg-[#ff8c42] transition-colors duration-300"
+                href="/contact"
+                className="inline-flex items-center gap-3 bg-[#ff6b1a] text-black font-black px-8 py-4 rounded-full text-[11px] uppercase tracking-[0.25em] hover:bg-[#ff8c42] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b1a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#121212]"
               >
                 Get In Touch
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none">

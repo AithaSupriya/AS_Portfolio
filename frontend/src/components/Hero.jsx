@@ -1,52 +1,15 @@
-"use client";
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import BlurText from "./BlurText";
 import profile from "@/data/profile.json";
 
-gsap.registerPlugin(ScrollTrigger);
-
 export default function Hero() {
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(".hero-label", { y: 20, opacity: 0, duration: 0.8, ease: "power3.out", delay: 0.4 });
-      gsap.from(".hero-line",  { y: 90, opacity: 0, stagger: 0.1, duration: 1.1, ease: "power4.out", delay: 0.6 });
-      
-      // Premium staggered letter effect for the main name
-      gsap.from(".hero-letter", { 
-        y: 100, 
-        opacity: 0, 
-        rotateX: -40,
-        stagger: 0.06, 
-        duration: 1.2, 
-        ease: "power4.out", 
-        delay: 0.7 
-      });
-
-      gsap.from(".hero-sub",   { y: 30, opacity: 0, duration: 0.9, ease: "power3.out", delay: 1.4 });
-
-      gsap.to(ref.current, {
-        scrollTrigger: {
-          trigger: ref.current,
-          start: "bottom 60%",
-          end:   "bottom 10%",
-          scrub: 1.2,
-        },
-        opacity: 0,
-        y: -50,
-      });
-    }, ref);
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
-      ref={ref}
-      className="relative min-h-[135vh] flex flex-col justify-center px-6 md:px-24 overflow-hidden"
+      className="relative isolate min-h-svh flex flex-col justify-center px-6 py-28 md:px-24 overflow-hidden"
     >
+      <picture aria-hidden="true" className="absolute inset-0 -z-20">
+        <source media="(max-width: 767px)" srcSet="/photo/hero-ai-m.webp" />
+        <img src="/photo/hero-ai.webp" alt="" fetchPriority="high" className="h-full w-full object-cover object-[68%_18%] md:object-top" />
+      </picture>
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/65 to-black/20" />
       <div className="relative z-10 max-w-5xl">
         <p className="hero-label text-[10px] md:text-xs text-[#ff6b1a] tracking-[0.2em] uppercase font-bold mb-6">
           {profile.heroLabel}
@@ -57,27 +20,17 @@ export default function Hero() {
         >
           <span className="hero-line block ghost z-0">Hey, I'm</span>
           <span className="block text-white -mt-2 md:-mt-6 z-10 hero-perspective">
-            {profile.heroName.split("").map((char, index) => (
-              <span key={index} className="hero-letter inline-block">
-                {char === " " ? "\u00A0" : char}
-              </span>
-            ))}
+            {profile.heroName}
           </span>
         </h1>
 
         <div className="max-w-lg hero-sub flex flex-col gap-6">
-          {profile.heroLines.map((text, index) => (
-            <BlurText
-              key={text}
-              text={text}
-              delay={30 - index * 6}
-              animateBy="words"
-              direction="bottom"
-              stepDuration={0.2}
-              className={index === 0
-                ? "text-base md:text-[17px] text-white/60 font-medium leading-[1.6]"
-                : "text-xs md:text-sm text-white/40 font-light leading-relaxed"}
-            />
+          {profile.heroLines.map((line) => (
+            <p key={line} className="text-sm md:text-base text-white/85 leading-relaxed">
+              {line.split("*").map((part, index) => index % 2
+                ? <strong key={index} className="font-semibold text-white">{part}</strong>
+                : part)}
+            </p>
           ))}
 
           <p className="mt-8 text-[10px] text-white/40 tracking-[0.4em] uppercase font-medium">

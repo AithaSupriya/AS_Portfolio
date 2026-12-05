@@ -39,7 +39,7 @@ for (const work of profile.works) {
   }
 }
 
-if (!ids.has("ai4bazaar") || !ids.has("vshiftx") || !ids.has("cinemates") || !ids.has("anahta-ai")) {
+if (!ids.has("ai4bazaar") || !ids.has("vshiftx") || !ids.has("cinemates") || !ids.has("anahata-ai")) {
   console.error("required projects are missing");
   process.exit(1);
 }

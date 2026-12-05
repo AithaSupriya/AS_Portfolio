@@ -1,3 +1,4 @@
+import Footer from "@/components/Footer";
 import PageShell from "@/components/PageShell";
 import AboutPage from "@/features/views/about";
 
@@ -11,6 +12,7 @@ export default function Page() {
   return (
     <PageShell>
       <AboutPage />
+      <Footer />
     </PageShell>
   );
 }

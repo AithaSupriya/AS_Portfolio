@@ -1,6 +1,6 @@
 # Aitha Supriya Portfolio
 
-A React portfolio for Aitha Supriya, a full stack developer in Hyderabad. It includes a scroll-driven portrait sequence, project case studies, a contact form, and an admin workspace.
+A React portfolio for Aitha Supriya, a full stack developer in Hyderabad. It includes hero artwork, project case studies, a contact form, and an admin workspace.
 
 ## Run locally
 
@@ -19,6 +19,14 @@ Open the URL printed by Vite. It starts at port 5173 and uses the next available
 - `server/` contains the Express server and API handlers.
 - `src/data/profile.json` contains the portfolio profile and project entries.
 - `public/` contains the résumé and site assets.
+
+## Engineering decisions
+
+- **React and Express.** React renders the public site and admin workspace. Express handles API requests, so database access and email credentials stay on the server.
+- **Database schema.** The Supabase migration defines separate PostgreSQL tables for project listings, contact inquiries, reviews, and analytics. This keeps content, messages, and activity records independently manageable through the admin workspace.
+- **Shared project data.** The public work list and project pages read from `src/data/profile.json`. Each case study can explain its engineering decisions and link to the public site from the same project entry.
+
+To add a real headshot, put the approved image in `public/photo/` and set `portraitUrl` in `src/data/profile.json`. Project entries support a `gallery` array of public asset paths for screenshots.
 
 ## Deployment
 

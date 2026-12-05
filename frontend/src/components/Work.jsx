@@ -1,143 +1,103 @@
-"use client";
-import { useRef, useEffect, useMemo } from "react";
-import Link from "@/components/Link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+﻿import Link from "@/components/Link";
 import { SECTION } from "@/features/pages/work/content";
 import profile from "@/data/profile.json";
 
-gsap.registerPlugin(ScrollTrigger);
+const featuredIds = ["scan4discount", "cinemates", "anahata-ai", "vshiftx"];
+const featured = featuredIds
+  .map((id) => profile.works.find((work) => work.id === id))
+  .filter((work) => work && work.visible !== false);
+
+const actionClass = "inline-flex min-h-10 items-center gap-1.5 rounded-sm text-xs font-bold text-[#ff9854] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff9854]";
 
 export default function Work() {
-  const ref = useRef(null);
-  const categories = useMemo(
-    () => [...new Set(profile.works.map((work) => work.category).filter(Boolean))],
-    []
-  );
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray(".work-item").forEach((item) => {
-        gsap.from(item, {
-          scrollTrigger: { trigger: item, start: "top 90%", toggleActions: "play none none none" },
-          y: 40,
-          opacity: 0,
-          duration: 0.8,
-          ease: "power3.out",
-        });
-      });
-
-      gsap.to(ref.current, {
-        scrollTrigger: {
-          trigger: ref.current,
-          start: "bottom 80%",
-          end: "bottom 20%",
-          scrub: 1,
-          invalidateOnRefresh: true,
-        },
-        opacity: 0,
-        y: -50,
-      });
-
-      ScrollTrigger.refresh();
-      gsap.utils.toArray(".work-item").forEach((item) => {
-        const triggers = ScrollTrigger.getAll().filter((st) => st.trigger === item);
-        triggers.forEach((st) => {
-          if (st.animation && st.progress > 0) st.animation.progress(1);
-        });
-      });
-    }, ref);
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
-      ref={ref}
       id="work-section"
-      className="relative w-full min-h-screen px-6 md:px-20 pt-64 pb-72 flex flex-col justify-center"
+      aria-labelledby="work-heading"
+      className="scroll-mt-20 bg-[radial-gradient(ellipse_at_top_right,#321b10_0%,#121212_42%)] px-5 py-16 sm:px-8 md:py-20"
     >
-      <div className="max-w-4xl w-full">
+      <div className="mx-auto max-w-5xl">
+        <div className="mb-5">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#ff9854]">{SECTION.label}</p>
+          <h2 id="work-heading" className="mt-1 text-4xl font-black leading-none tracking-tighter text-white sm:text-5xl">
+            {SECTION.heading}
+          </h2>
+        </div>
 
-        {/* Header and Filters */}
-        <div className="mb-14 md:mb-20">
-          <p className="font-sans text-[10px] text-[#ff6b1a] tracking-[0.5em] uppercase mb-4 font-medium">
-            {SECTION.label}
-          </p>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-            <h2
-              className="font-sans font-black tracking-tighter text-white leading-none"
-              style={{ fontSize: "clamp(3rem, 8vw, 6rem)" }}
-            >
-              {SECTION.heading}
-            </h2>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {featured.map((work) => {
+            const tech = (work.stack ?? work.services.split(",").map((item) => item.trim())).slice(0, 4);
 
-            {/* Category pills — decorative only */}
-            <div className="flex flex-wrap gap-2 lg:pb-2">
-              {categories.map((category) => (
-                <Link
-                  key={category}
-                  href={`/projects?cat=${encodeURIComponent(category)}`}
-                  className="px-4 py-2 rounded-full text-[10px] md:text-xs font-medium tracking-widest uppercase transition-all duration-300 bg-transparent text-white/40 border border-white/10 hover:text-white hover:border-white/30"
-                >
-                  {category}
-                </Link>
-              ))}
-            </div>
+            return (
+              <li
+                key={work.id}
+                className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#ff8c42]/20 bg-[#191614] shadow-[0_12px_32px_#0004] transition-colors hover:border-[#ff8c42]/55 focus-within:border-[#ff8c42]/55"
+              >
+                <div className="mx-2.5 mt-2.5 aspect-[2/1] overflow-hidden rounded-xl border border-[#ff8c42]/10 bg-[#271912]">
+                  <img
+                    src={`/projects/covers/${work.id}.webp`}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+
+                <div className="flex flex-1 flex-col px-4 pt-3 pb-1">
+                  <h3 className="text-lg font-black leading-tight tracking-tight text-white">{work.title}</h3>
+                  <p className="mt-1.5 flex-1 text-[13px] leading-relaxed text-white/80">{work.summary}</p>
+                  <ul aria-label="Tech stack" className="mt-3 flex flex-wrap gap-1.5">
+                    {tech.map((item) => (
+                      <li key={item} className="rounded-full border border-[#ff9854]/25 bg-[#ff9854]/5 px-2 py-0.5 text-[11px] font-semibold text-white/90">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 border-t border-white/10">
+                    {work.link && (
+                      <a
+                        href={work.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Visit the ${work.title} live site`}
+                        className={actionClass}
+                      >
+                        <span aria-hidden="true">&#8599;</span> Live Site
+                      </a>
+                    )}
+                    <Link
+                      href={`/project/${work.id}`}
+                      aria-label={`View the ${work.title} case study`}
+                      className={actionClass}
+                    >
+                      <span aria-hidden="true">&#8594;</span> View Case Study
+                    </Link>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+
+        <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4 border-t border-[#ff8c42]/20 pt-6">
+          <div>
+            <dt className="text-sm text-white/75">APIs built for scan4discount</dt>
+            <dd className="text-3xl font-black text-[#ff9854]">200+</dd>
           </div>
-        </div>
+          <div>
+            <dt className="text-sm text-white/75">Loyalty APIs</dt>
+            <dd className="text-3xl font-black text-[#ff9854]">33</dd>
+          </div>
+          <div>
+            <dt className="text-sm text-white/75">Cinemates booking performance improvement</dt>
+            <dd className="text-3xl font-black text-[#ff9854]">~35%</dd>
+          </div>
+        </dl>
 
-        {/* 3 Category Cards */}
-        <div className="flex flex-col">
-          {profile.works.map((work) => (
-            <Link
-              key={work.id}
-              href={`/project/${work.id}`}
-              className="work-item group relative flex items-start gap-8 py-10 md:py-14 border-b border-white/8 hover:border-white/20 transition-all duration-500"
-            >
-              <div className="absolute left-0 top-0 bottom-0 w-px bg-[#ff6b1a] origin-top scale-y-0 group-hover:scale-y-100 transition-transform duration-500 ease-out" />
-
-              <div className="flex-1 min-w-0 pl-3 translate-x-0 group-hover:translate-x-1.5 transition-transform duration-500 ease-out">
-                <p className="font-sans text-[10px] text-white/30 group-hover:text-[#ff6b1a]/70 tracking-[0.4em] uppercase font-light mb-2 transition-colors duration-300">
-                  {work.category}
-                </p>
-                <h3 className="font-sans text-xl md:text-2xl font-black text-white tracking-tighter mb-3 group-hover:text-white transition-colors duration-300">
-                  {work.title}
-                </h3>
-                <p className="font-sans text-sm text-white/35 group-hover:text-white/60 font-light leading-relaxed max-w-2xl transition-colors duration-300">
-                  {work.summary}
-                </p>
-                {work.link && (
-                  <p className="mt-3 font-mono text-xs text-[#ff6b1a]/80 break-all">{work.link}</p>
-                )}
-              </div>
-            </Link>
-          ))}
-
-          {/* 4th item — View Full Projects CTA */}
-          <Link
-            href="/projects"
-            className="work-item group relative flex items-center gap-8 py-10 md:py-14 border-b border-white/8 hover:border-white/20 transition-all duration-500"
-          >
-            <div className="absolute left-0 top-0 bottom-0 w-px bg-[#ff6b1a] origin-top scale-y-0 group-hover:scale-y-100 transition-transform duration-500 ease-out" />
-            <div className="pl-3 shrink-0 w-8">
-              <span className="font-mono text-[10px] text-white/20 group-hover:text-[#ff6b1a] tracking-widest transition-colors duration-300">→</span>
-            </div>
-            <div className="flex-1 translate-x-0 group-hover:translate-x-1.5 transition-transform duration-500 ease-out">
-              <p className="font-sans text-[10px] text-white/30 group-hover:text-[#ff6b1a]/70 tracking-[0.4em] uppercase font-light mb-2 transition-colors duration-300">
-                Full Portfolio
-              </p>
-              <h3 className="font-sans text-xl md:text-2xl font-black text-white tracking-tighter group-hover:text-white transition-colors duration-300">
-                View All Projects
-              </h3>
-            </div>
-            <div className="hidden md:flex items-center gap-2 text-white/20 group-hover:text-[#ff6b1a] transition-colors duration-300 pr-2">
-              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-                <path d="M6 14h16M16 8l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </div>
-          </Link>
-        </div>
-
+        <Link href="/projects" className={`mt-5 ${actionClass}`}>
+          View All Projects <span aria-hidden="true">&#8594;</span>
+        </Link>
       </div>
     </section>
   );

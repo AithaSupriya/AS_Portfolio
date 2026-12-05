@@ -12,7 +12,6 @@ import About from "@/components/About";
 import Work from "@/components/Work";
 import Contact from "@/components/Contact";
 import SeoContent from "@/components/SeoContent";
-import ScrollBackground from "@/components/ScrollBackground";
 
 const Cursor = dynamic(() => import("@/components/Cursor"), { ssr: false });
 const Footer = dynamic(() => import("@/components/Footer"), { ssr: false });
@@ -93,7 +92,6 @@ export default function Home() {
       <SeoContent />
       <div className="grain-overlay" />
       <Cursor />
-      <ScrollBackground />
       <div ref={blurWrapRef} className="bottom-blur" />
       <div className="relative z-10">
         <Hero />

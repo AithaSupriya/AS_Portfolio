@@ -12,7 +12,6 @@ import {
   experienceRoleClass,
 } from "@/features/pages/about/content";
 import profile from "@/data/profile.json";
-import AboutPortrait from "@/components/AboutPortrait";
 
 const renderParsedText = (text) => {
   if (!text) return "";
@@ -34,10 +33,10 @@ export default function AboutPage() {
   return (
     <section className="about-page relative w-full min-h-dvh bg-[#121212] overflow-x-hidden">
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8 md:px-12 pt-28 pb-16 md:pt-32 md:pb-24">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(240px,300px)_1fr] gap-10 lg:gap-14 items-start">
-          <AboutPortrait
-            className="w-full max-w-[300px] aspect-[3/4] mx-auto lg:mx-0 lg:sticky lg:top-28"
-          />
+        <div className={profile.portraitUrl ? "grid lg:grid-cols-[minmax(240px,300px)_1fr] gap-10 lg:gap-14 items-start" : ""}>
+          {profile.portraitUrl && (
+            <img src={profile.portraitUrl} alt={profile.name} className="w-full max-w-[300px] rounded-2xl object-cover mx-auto lg:mx-0" />
+          )}
 
           <div className="min-w-0">
             <h1
